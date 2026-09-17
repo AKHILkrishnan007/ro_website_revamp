@@ -40,30 +40,37 @@ hotel-rohini-redesign/
 | `placeholder-stay.jpg` | Feature card "Stay & Relax" | Real photo of a hotel room |
 | `placeholder-cuisine.jpg` | Feature card "Enjoy the Cuisine" | Real photo of the restaurant / food |
 | `placeholder-nature.jpg` | Feature card "Discover Nature" | Real photo of Ponmudi Hills / Western Ghats |
-| `placeholder-room-deluxe-1/2/3.jpg` | Rooms carousel — Deluxe Room card (3 photo slots) | Real room photos |
-| `placeholder-room-executive-1/2/3.jpg` | Rooms carousel — Executive Room card (3 photo slots) | Real room photos |
+| `placeholder-room-double-1/2/3.jpg` | Rooms carousel — Double Room card (3 photo slots) | Real room photos |
+| `placeholder-room-standard-1/2/3.jpg` | Rooms carousel — Standard Room card (3 photo slots) | Real room photos |
+| `placeholder-room-minisuite-1/2/3.jpg` | Rooms carousel — Mini Suite card (3 photo slots) | Real room photos |
 | `placeholder-room-suite-1/2/3.jpg` | Rooms carousel — Suite card (3 photo slots) | Real room photos |
+| `placeholder-room-royalsuite-1/2/3.jpg` | Rooms carousel — Royal Suite Room card (3 photo slots) | Real room photos |
+| `placeholder-room-accessible-1/2/3.jpg` | Rooms carousel — Differently-abled Room card (3 photo slots) | Real room photos |
 | `placeholder-gallery-1..8.jpg` | Gallery grid + lightbox | Real photos: property, rooms, restaurant, banquet, gardens, Ponmudi Hills |
-| `placeholder-attraction-ponmudi.jpg` | Attractions carousel — Ponmudi Hills | Real photo |
-| `placeholder-attraction-peppara.jpg` | Attractions carousel — Peppara Wildlife Sanctuary | Real photo |
-| `placeholder-attraction-agasthya.jpg` | Attractions carousel — Agasthyarkoodam | Real photo |
-| `placeholder-attraction-neyyar.jpg` | Attractions carousel — Neyyar Dam | Real photo |
-| `placeholder-attraction-goldenvalley.jpg` | Attractions carousel — Golden Valley | Real photo |
-| `placeholder-attraction-trivandrum.jpg` | Attractions carousel — Thiruvananthapuram city | Real photo |
+| `placeholder-attraction-ponmudi.jpg` | Attractions carousel — Ponmudi Hills (23 km) | Real photo |
+| `placeholder-attraction-kallar.jpg` | Attractions carousel — Kallar (9 km) | Real photo |
+| `placeholder-attraction-meenmutty.jpg` | Attractions carousel — Meenmutty Waterfalls (10 km) | Real photo |
+| `placeholder-attraction-peppara.jpg` | Attractions carousel — Peppara Dam & Wildlife Sanctuary (22 km) | Real photo |
+| `placeholder-attraction-bonacaud.jpg` | Attractions carousel — Bonacaud (20 km) | Real photo |
+| `placeholder-attraction-koyikkal.jpg` | Attractions carousel — Koyikkal Palace (16 km) | Real photo |
+| `placeholder-attraction-temple.jpg` | Attractions carousel — Padmanabha Swamy Temple (35 km) | Real photo |
+| `placeholder-attraction-kovalam.jpg` | Attractions carousel — Kovalam (45 km) | Real photo |
 
 All placeholder images come from picsum.photos (seeded, stable) and are safe to replace
 with real photography of the same dimensions.
 
 ### Text / content
 - Guest reviews — placeholder cards marked `[INSERT REAL REVIEW]`.
-- Room tariffs — marked `[Tariff on Request]`; replace with actual rates from the hotel.
+- Room tariffs — currently showing the published 2018 rates (CP/EP, + GST)
+  from the old site; a note under the carousel says so. Replace with current
+  rates once confirmed by the hotel.
 - Stat strip numbers — verify "18+ Years" / check-in-out times with the hotel.
-- Attraction distances — approximate (`~20 km` style); confirm with the hotel before launch.
 - Contact form — currently posts to a Formspree placeholder (`YOUR_FORM_ID`);
   replace with the real endpoint or keep the WhatsApp fallback.
 
 ### Contacts (already real)
-- Phone: +91-7790008000, +91-7034357336
+- Phone: +91-472-2857336, +91-472-2857338, +91-7790008000, +91-7034357336
 - Email: rohinivithura@gmail.com
-- Address: Vithura, Thiruvananthapuram, Kerala - 51, India
+- Address: Kalungu Jn, Ponmudi Road, Vithura, Thiruvananthapuram,
+  Kerala - 695551, India
 - WhatsApp: https://wa.me/917790008000

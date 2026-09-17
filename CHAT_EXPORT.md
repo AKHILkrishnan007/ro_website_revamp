@@ -39,6 +39,9 @@
    step) → Phase 3 built.
 7. **Rule: always present an action plan and wait for the user's "go" before
    starting each new phase. Only proceed step-by-step.**
+8. **Rule (added this session): keep `CHAT_EXPORT.md` and `todo.md` updated
+   with every session's work — CHAT_EXPORT gets a session update, todo.md gets
+   its items marked `[x]` as they complete.**
 
 ---
 
@@ -146,18 +149,32 @@ All sections built in `index.html` in order:
 
 ## 5. Where we left off
 
-- User approved and received Phase 3 completion summary.
-- **Next step the user will decide:** preview the site locally, or move on to
-  Phase 4/5.
+- **Session update (17 Sep 2026):** Phase 4 started. `todo.md` synced (the
+  three Phase 4 items completed earlier as Phase 1–3 side-effects are now
+  marked `[x]`; two new items added: content audit + drop in real client
+  content). Content audit of `index.html` done — see Section 8 below for
+  findings. **Discrepancy fixes 1–5 applied** (same session): real room types
+  + 2018 tariffs, real attractions/distances, landlines, full address,
+  facilities list reconciled. Only client-supplied content remains
+  (photos/reviews/current tariffs).
+- **Next step the user will decide:** provide real content for the content
+  swap, or move on to Phase 5.
 - NOTE: `todo.md` Phase 3 items are all marked `[x]` complete. Phase 2's
   "Nearby Attractions" item is also complete (built in Phase 3 with the
   carousels).
 
-### Phase 4 — Content & Placeholders (mostly done; remaining bits)
-- [x] Placeholder images clearly named + listed in README (29 images).
-- [x] Real contact details in place.
-- [x] Reviews marked `[INSERT REAL REVIEW]`, tariffs `[Tariff on Request]`.
-- [ ] (Optional) Drop in any real content the client provides.
+### Phase 4 — Content & Placeholders (audit + discrepancy fixes DONE; awaiting client content)
+- [x] Placeholder images clearly named + listed in README (40 images).
+- [x] Real contact details in place (both mobiles + 2 landlines, full
+      address, email).
+- [x] Reviews marked `[INSERT REAL REVIEW]`.
+- [x] Content audit vs live old site (Section 8).
+- [x] Fixes applied: 6 real room types with 2018 CP/EP tariffs + note; 8
+      real attractions with correct distances; facilities modal rebuilt from
+      the old site's verified list (unverified items removed); FAQ distances
+      adjusted.
+- [ ] (Optional) Drop in any real content the client provides (photos,
+      reviews, current tariffs, room photos).
 
 ### Phase 5 — Polish & QA (NOT STARTED)
 - [ ] Responsive testing mobile → desktop (layout check on small screens).
@@ -167,6 +184,67 @@ All sections built in `index.html` in order:
 - [ ] SEO meta + OG tags verified.
 - [ ] Cross-check no Casa In Suites branding anywhere.
 - [ ] Fix any visual issues found when actually rendering in browser.
+
+---
+
+## 8. Phase 4 Content Audit — findings vs real site (17 Sep 2026)
+
+Audited `index.html` against the live old site (`http://hotelrohini.com/wp/`,
+`/rooms/`, `/attractions/`). **STATUS: discrepancy fixes 1–5 applied to
+`index.html` this session; items 6–10 remain flagged for client input.**
+Confirmed correct: 4-star / first & only in
+Vithura, 18+ years, tagline, mobile numbers, gmail email, cuisine list
+(Kerala/Chinese/Continental/Italian), basic facilities (banquet, mini hall,
+conference rooms, restaurant, coffee shop, business centre, 24hr hot water,
+laundry, travel assistance, car rental, currency exchange, safe locker,
+doctor on call, wheelchair, differently-abled room).
+
+**Discrepancies to fix (awaiting user go-ahead):**
+
+1. **ROOM TYPES ARE WRONG (invented).** We have Deluxe/Executive/Suite. Real
+   rooms from old site (`/wp/rooms/`):
+   - Double Room — Rs. 2800 + GST (CP) / Rs. 2200 + GST (EP)
+   - Differently-abled Room — Rs. 3000 + GST (CP) / Rs. 2200 + GST (EP)
+   - Standard Room — Rs. 2800 + GST (CP) / Rs. 2200 + GST (EP)
+   - Mini Suite — Rs. 4000 + GST (CP) / Rs. 3000 + GST (EP)
+   - Suite — Rs. 4500 + GST (CP) / Rs. 3500 + GST (EP)
+   - Royal Suite Room — Rs. 5000 + GST (CP) / Rs. 4000 + GST (EP)
+   Amenity pills (Queen/King beds, bathtub, mini fridge, etc.) are invented —
+   need real room details or delete the pills. Tariffs are from ~2018 — verify
+   with client before publishing.
+2. **Attraction distances wrong.** Real (from `/wp/attractions/`): Ponmudi
+   23 km (we show ~20), Peppara 22 km (we show ~15). Golden Valley & Neyyar
+   Dam & Agasthyarkoodam are not on the old site's list. Real list: Ponmudi
+   23, Kallar 9, Meenmutty Falls 10, Braemore Estate 21, Mankayam 16,
+   Bonacaud 20, Vazhvanthol 17, Peppara 22, Koyikkal Palace 16, Napier
+   Museum 31, Planetarium 32, Padmanabha Swamy Temple 35, Mall of Travancore
+   36, Kovalam 45, Jatayu Earth's Center 46, Anjengo Fort 52, Vizhinjam 41,
+   Poovar 48.
+3. **Landline numbers missing.** Old site footer also lists
+   +91-472-2857336 and +91-472-2857338 — not in our build.
+4. **Address incomplete.** Old site structured data: "Kalungu Jn, Ponmudi
+   Road, Vithura, Thiruvananthapuram, Kerala 695551". Ours only says
+   "Vithura, Thiruvananthapuram, Kerala - 51".
+5. **Facilities invented/unverified in our modal:** "24-hour front desk",
+   "Fire safety systems", "24-hour security & CCTV", "Ample free parking",
+   "In-room dining", "Intercom facility", "Free Wi-Fi" (old site says
+   "Internet Facility"). Missing real items: Hair dryer, Iron box,
+   Newspapers, Mini bar, Specialty restaurant, 24hr room service, Wake-up
+   call, Meeting facilities, Left luggage room, complimentary breakfast,
+   Tea/coffee maker, Fax/photocopy/printouts, telephone, free room amenities
+   kit (dental/shavings kits etc.).
+6. **Check-in 12:00 / Check-out 11:00** not confirmed on old site pages —
+   keep as flagged-for-confirmation.
+7. **FAQ distances:** airport ~35 km / city ~30 km are approximate
+   (old site: temple 35, museum 31). Fine as approximate.
+8. **Email:** old site also has `hospitality@hotelrohini.com` (structured
+   data). We use rohinivithura@gmail.com — matches footer, fine.
+9. **Real photos available:** old site has real property photos (banners
+   IMG_9152/9304/9355/9437 etc., room_small, tables_small, Ponmudi shots,
+   24 attraction photos). Could be reused to replace placeholders — but
+   low-res/2018-era; recommend client supply new photography.
+10. **Reviews:** old site has none visible — placeholders stay until client
+    provides real reviews.
 
 ---
 
@@ -198,13 +276,17 @@ rohini_website_revamp/
     README.md
     assets/css/main.css
     assets/js/main.js
-    assets/images/                    (29 placeholder jpgs)
+    assets/images/                    (40 placeholder jpgs)
       placeholder-hero.jpg
       placeholder-about-1.jpg / -2.jpg
       placeholder-stay.jpg / cuisine.jpg / nature.jpg
-      placeholder-room-deluxe-1..3.jpg
-      placeholder-room-executive-1..3.jpg
+      placeholder-room-double-1..3.jpg
+      placeholder-room-standard-1..3.jpg
+      placeholder-room-minisuite-1..3.jpg
       placeholder-room-suite-1..3.jpg
+      placeholder-room-royalsuite-1..3.jpg
+      placeholder-room-accessible-1..3.jpg
       placeholder-gallery-1..8.jpg
-      placeholder-attraction-ponmudi/peppara/agasthya/neyyar/goldenvalley/trivandrum.jpg
+      placeholder-attraction-ponmudi/kallar/meenmutty/peppara/bonacaud/
+        koyikkal/temple/kovalam.jpg
 ```

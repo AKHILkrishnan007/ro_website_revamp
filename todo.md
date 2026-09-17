@@ -22,12 +22,12 @@
 - [x] Facilities — icon/tag grid summary + "View all facilities" modal grouped by category
 - [x] FAQ — accordion (check-in/out, airport distance, parking, cuisine, booking)
 - [x] Contact — form (name/email/phone/message → WhatsApp/placeholder endpoint), embedded Google Map, phone/email/address
-- [x] Nearby Attractions — carousel: Ponmudi Hills, Peppara WS, Agasthyarkoodam, Neyyar Dam, Golden Valley, Trivandrum city (image + blurb + distance)
+- [x] Nearby Attractions — carousel: Ponmudi 23 km, Kallar 9, Meenmutty 10, Peppara 22, Bonacaud 20, Koyikkal 16, Padmanabha Temple 35, Kovalam 45 (real list from old site, Phase 4)
 
 ## Phase 3: Interactive Components
 - [x] Mobile menu toggle (Alpine.js or vanilla JS)
 - [x] Facilities modal (open/close, category grouping)
-- [x] Rooms card carousel — Deluxe / Executive / Suite, 2–3 photo slots, amenity tags, Enquire/Book buttons
+- [x] Rooms card carousel — Double / Standard / Mini Suite / Suite / Royal Suite / Differently-abled, 3 photo slots each, amenity tags, real 2018 CP/EP tariffs, Enquire/Book buttons (Phase 4)
 - [x] Gallery grid + lightbox
 - [x] Reviews carousel (placeholder cards marked `[INSERT REAL REVIEW]`)
 - [x] Attractions carousel
@@ -35,9 +35,12 @@
 - [x] Scroll-in animations (subtle)
 
 ## Phase 4: Content & Placeholders
-- [ ] All placeholder images clearly named (e.g. `placeholder-hero.jpg`) and listed in README
-- [ ] Real content: contact numbers, email, address, cuisine, facilities list
-- [ ] README — how to preview locally + checklist of every placeholder to replace before launch
+- [x] All placeholder images clearly named (e.g. `placeholder-hero.jpg`) and listed in README
+- [x] Real content: contact numbers, email, address, cuisine, facilities list
+- [x] README — how to preview locally + checklist of every placeholder to replace before launch
+- [x] Content audit pass — verified against live old site (hotelrohini.com); findings in CHAT_EXPORT.md Section 8
+- [x] Fix content discrepancies from audit: real room types + tariffs, correct attraction distances, landlines, full address, facilities list reconciled
+- [ ] Drop in real client content (photos, reviews, current tariffs) when provided
 
 ## Phase 5: Polish & QA
 - [ ] Responsive testing (mobile → desktop)
