@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Hotel Rohini International | 4-Star Hotel in Vithura, Thiruvananthapuram, Kerala</title>
+  <meta name="description" content="Hotel Rohini International — the first and only 4-star hotel in Vithura, Thiruvananthapuram. Stay, dine and relax at the gateway to Ponmudi Hills in the Western Ghats.">
+  <meta name="keywords" content="Hotel Rohini International, Vithura hotel, 4-star hotel Thiruvananthapuram, Ponmudi hotel, Kerala hotel">
+  <meta name="author" content="Hotel Rohini International">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hotel Rohini International | 4-Star Hotel in Vithura, Kerala">
+  <meta property="og:description" content="Redefining Luxury, with the Flavours and Ambience of Ponmudi Hills, of the Western Ghats.">
+  <meta property="og:image" content="assets/images/placeholder-hero.jpg">
+  <meta property="og:url" content="https://hotelrohini.com/">
+  <meta property="og:site_name" content="Hotel Rohini International">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) + design tokens -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6EF',
+            creamdark: '#F1EAD9',
+            forest: {
+              50:  '#EFF5EF',
+              100: '#DCE9DC',
+              200: '#BCD3BD',
+              300: '#94B697',
+              400: '#6A9470',
+              500: '#4A7854',
+              600: '#375E41',
+              700: '#2C4C35',
+              800: '#243D2C',
+              900: '#1E3325'
+            },
+            gold: {
+              300: '#E4C98F',
+              400: '#D9B76E',
+              500: '#C9A24C',
+              600: '#B08A38'
+            },
+            charcoal: '#2B2926'
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 40px -12px rgba(27, 39, 31, 0.18)',
+            card: '0 6px 24px -8px rgba(27, 39, 31, 0.12)'
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.7s ease-out both',
+            'fade-in': 'fadeIn 0.9s ease-out both'
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' }
+            },
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Alpine.js for interactivity -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body class="bg-cream text-charcoal font-body antialiased">
+
+  <!-- ======================= STICKY NAV ======================= -->
+  <header x-data="{ mobileOpen: false }" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-cream/95 backdrop-blur border-b border-forest-100"
+          @scroll.window="scrolled = window.scrollY > 24">
+    <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
+      <!-- Logo / Name -->
+      <a href="#home" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-forest-800 text-cream flex items-center justify-center font-display text-2xl font-bold">R</div>
+        <div class="leading-tight">
+          <p class="font-display text-xl sm:text-2xl font-semibold text-forest-900">Hotel Rohini</p>
+          <p class="text-[11px] tracking-[0.28em] uppercase text-gold-600 font-medium">International</p>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+        <li><a href="#home" class="hover:text-forest-700 transition">Home</a></li>
+        <li><a href="#rooms" class="hover:text-forest-700 transition">Rooms</a></li>
+        <li><a href="#facilities" class="hover:text-forest-700 transition">Facilities</a></li>
+        <li><a href="#gallery" class="hover:text-forest-700 transition">Gallery</a></li>
+        <li><a href="#attractions" class="hover:text-forest-700 transition">Attractions</a></li>
+        <li><a href="#contact" class="hover:text-forest-700 transition">Contact</a></li>
+      </ul>
+
+      <!-- CTA + hamburger -->
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/917790008000" target="_blank" rel="noopener"
+           class="hidden sm:inline-flex items-center gap-2 bg-forest-800 text-cream px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-forest-700 transition shadow-soft">
+          Book Now
+        </a>
+        <button @click="mobileOpen = !mobileOpen" class="lg:hidden p-2 text-forest-900" aria-label="Toggle menu" :aria-expanded="mobileOpen">
+          <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg x-show="mobileOpen" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div x-show="mobileOpen" x-cloak x-transition.origin.top class="lg:hidden bg-cream border-t border-forest-100 shadow-soft">
+      <ul class="px-6 py-4 space-y-1 text-forest-900 font-medium">
+        <li><a href="#home" @click="mobileOpen = false" class="block py-2.5">Home</a></li>
+        <li><a href="#rooms" @click="mobileOpen = false" class="block py-2.5">Rooms</a></li>
+        <li><a href="#facilities" @click="mobileOpen = false" class="block py-2.5">Facilities</a></li>
+        <li><a href="#gallery" @click="mobileOpen = false" class="block py-2.5">Gallery</a></li>
+        <li><a href="#attractions" @click="mobileOpen = false" class="block py-2.5">Attractions</a></li>
+        <li><a href="#contact" @click="mobileOpen = false" class="block py-2.5">Contact</a></li>
+        <li class="pt-3">
+          <a href="https://wa.me/917790008000" target="_blank" rel="noopener"
+             class="block text-center bg-forest-800 text-cream px-6 py-3 rounded-full font-semibold">Book Now</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- ======================= HERO ======================= -->
+    <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+      <img src="assets/images/placeholder-hero.jpg" alt="Hotel Rohini International — property view near Ponmudi Hills"
+           class="absolute inset-0 w-full h-full object-cover" fetchpriority="high">
+      <div class="absolute inset-0 bg-gradient-to-b from-forest-900/70 via-forest-900/40 to-forest-900/75"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-28 pb-24">
+        <p class="animate-fade-in text-gold-300 text-xs sm:text-sm tracking-[0.35em] uppercase font-medium mb-5">Vithura · Thiruvananthapuram · Kerala</p>
+        <h1 class="animate-fade-up font-display text-4xl sm:text-5xl lg:text-6xl font-semibold text-cream leading-tight">
+          Welcome to Hotel Rohini International
+        </h1>
+        <p class="animate-fade-up font-display italic text-lg sm:text-xl lg:text-2xl text-cream/85 mt-5 max-w-2xl mx-auto">
+          &ldquo;Redefining Luxury, with the Flavours and Ambience of Ponmudi Hills, of the Western Ghats&rdquo;
+        </p>
+        <div class="animate-fade-up flex flex-col sm:flex-row items-center justify-center gap-4 mt-9">
+          <a href="https://wa.me/917790008000" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 bg-gold-500 text-forest-900 px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-gold-400 transition shadow-soft">
+            Book Now
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="#rooms"
+             class="inline-flex items-center gap-2 border border-cream/60 text-cream px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-cream/10 transition">
+            Explore Rooms
+          </a>
+        </div>
+      </div>
+
+      <!-- scroll hint -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 text-cream/70 animate-bounce">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+      </div>
+    </section>
+
+    <!-- ======================= STAT STRIP ======================= -->
+    <section class="relative z-10 -mt-14 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto bg-cream rounded-2xl shadow-soft grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-forest-100 overflow-hidden">
+        <div class="p-6 sm:p-8 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-bold text-forest-800">18+</p>
+          <p class="mt-1.5 text-xs sm:text-sm text-charcoal/60 uppercase tracking-wider">Years of Hospitality</p>
+        </div>
+        <div class="p-6 sm:p-8 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-bold text-forest-800">4-Star</p>
+          <p class="mt-1.5 text-xs sm:text-sm text-charcoal/60 uppercase tracking-wider">Property in Vithura</p>
+        </div>
+        <div class="p-6 sm:p-8 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-bold text-forest-800">12:00<span class="text-lg"> PM</span></p>
+          <p class="mt-1.5 text-xs sm:text-sm text-charcoal/60 uppercase tracking-wider">Check-in Time</p>
+        </div>
+        <div class="p-6 sm:p-8 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-bold text-forest-800">11:00<span class="text-lg"> AM</span></p>
+          <p class="mt-1.5 text-xs sm:text-sm text-charcoal/60 uppercase tracking-wider">Check-out Time</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ABOUT ======================= -->
+    <section class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+        <!-- Stacked images -->
+        <div class="reveal relative">
+          <div class="w-4/5">
+            <img src="assets/images/placeholder-about-1.jpg" alt="Hotel Rohini International exterior" loading="lazy"
+                 class="w-full h-[420px] sm:h-[520px] object-cover rounded-2xl shadow-soft">
+          </div>
+          <div class="absolute -bottom-10 right-0 w-1/2 border-8 border-cream rounded-2xl shadow-card overflow-hidden">
+            <img src="assets/images/placeholder-about-2.jpg" alt="Ponmudi Hills scenery near the hotel" loading="lazy"
+                 class="w-full h-52 sm:h-64 object-cover">
+          </div>
+          <!-- Badge -->
+          <div class="absolute -top-6 -left-4 sm:left-0 bg-forest-800 text-cream rounded-2xl px-6 py-4 shadow-soft">
+            <p class="font-display text-2xl font-bold">18+ Years</p>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold-300">of Excellence</p>
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div class="reveal lg:pl-4 pt-6">
+          <p class="text-gold-600 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-3">About Us</p>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-tight">
+            The First &amp; Only 4-Star Hotel in Vithura
+          </h2>
+          <p class="mt-6 text-charcoal/70 leading-relaxed">
+            For over eighteen years, Hotel Rohini International has welcomed travellers to
+            Vithura with the warmth of true Kerala hospitality. As the first and only 4-star
+            hotel in the region, we have earned a reputation for gracious service, serene
+            surroundings and modern comfort.
+          </p>
+          <p class="mt-4 text-charcoal/70 leading-relaxed">
+            Our majestic property sits at the foothills of the Western Ghats, minutes from the
+            misty slopes of Ponmudi. Whether you are here for a family holiday, a corporate
+            retreat or a quiet escape into nature, every stay is crafted with care.
+          </p>
+          <ul class="mt-7 grid sm:grid-cols-2 gap-4 text-sm font-medium text-charcoal/80">
+            <li class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              Modern rooms &amp; suites
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              Multi-cuisine restaurant
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              Banquet &amp; conference halls
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+              Gateway to Ponmudi Hills
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= VISION / AMBIENCE ======================= -->
+    <section class="relative py-20 lg:py-28 bg-forest-900 overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-forest-700/30 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="reveal text-gold-300 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-4">Our Ambience &amp; Vision</p>
+        <blockquote class="reveal font-display text-2xl sm:text-3xl lg:text-4xl leading-snug text-cream italic">
+          &ldquo;Nestled where the Western Ghats begin their rise, we believe luxury is not
+          just comfort — it is the scent of rain on green hills, the taste of honest Kerala
+          cuisine, and the quiet warmth of being truly looked after.&rdquo;
+        </blockquote>
+        <p class="reveal mt-8 text-cream/60 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+          Our vision is simple: to be Vithura&rsquo;s home for every traveller — blending modern
+          hospitality with the timeless beauty of the Ponmudi Hills.
+        </p>
+        <div class="reveal mt-10 flex items-center justify-center gap-2 text-gold-300">
+          <span class="w-10 h-px bg-gold-300/60"></span>
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.9-9.8-9.2C.9 9.3 2.4 6 5.4 6c1.7 0 3.2.9 4 2.3.8-1.4 2.3-2.3 4-2.3 3 0 4.5 3.3 3.2 5.8C19.5 16.1 12 21 12 21z"/></svg>
+          <span class="w-10 h-px bg-gold-300/60"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FEATURE BLOCKS ======================= -->
+    <section class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="reveal text-gold-600 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-3">Experience</p>
+          <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-tight">
+            Everything You Need for a Perfect Stay
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Stay & Relax -->
+          <a href="#rooms" class="reveal group block bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-1">
+            <div class="relative h-60 overflow-hidden">
+              <img src="assets/images/placeholder-stay.jpg" alt="Comfortable rooms at Hotel Rohini International" loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-900/50 to-transparent"></div>
+            </div>
+            <div class="p-7">
+              <h3 class="font-display text-2xl font-semibold text-forest-900">Stay &amp; Relax</h3>
+              <p class="mt-2.5 text-sm text-charcoal/70 leading-relaxed">
+                Unwind in spacious rooms and suites appointed with modern amenities,
+                plush bedding and serene views of the green hills.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 group-hover:gap-3.5 transition-all">
+                View Rooms
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- Enjoy the Cuisine -->
+          <a href="#facilities" class="reveal group block bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-1">
+            <div class="relative h-60 overflow-hidden">
+              <img src="assets/images/placeholder-cuisine.jpg" alt="Multi-cuisine restaurant at Hotel Rohini International" loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-900/50 to-transparent"></div>
+            </div>
+            <div class="p-7">
+              <h3 class="font-display text-2xl font-semibold text-forest-900">Enjoy the Cuisine</h3>
+              <p class="mt-2.5 text-sm text-charcoal/70 leading-relaxed">
+                Our in-house restaurant serves authentic Kerala favourites alongside
+                Chinese, Continental and Italian specialities.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 group-hover:gap-3.5 transition-all">
+                Explore Dining
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </span>
+            </div>
+          </a>
+
+          <!-- Discover Nature -->
+          <a href="#attractions" class="reveal group block bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-1">
+            <div class="relative h-60 overflow-hidden">
+              <img src="assets/images/placeholder-nature.jpg" alt="Ponmudi Hills and Western Ghats landscape" loading="lazy"
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-900/50 to-transparent"></div>
+            </div>
+            <div class="p-7">
+              <h3 class="font-display text-2xl font-semibold text-forest-900">Discover Nature</h3>
+              <p class="mt-2.5 text-sm text-charcoal/70 leading-relaxed">
+                Step out into the misty Ponmudi Hills and the lush Western Ghats —
+                waterfalls, trekking trails and wildlife await.
+              </p>
+              <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest-700 group-hover:gap-3.5 transition-all">
+                See Attractions
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FACILITIES ======================= -->
+    <section id="facilities" class="py-20 lg:py-28 bg-creamdark/60" x-data="{ modalOpen: false }">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="reveal text-gold-600 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-3">Facilities</p>
+          <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-tight">
+            Thoughtful Amenities for Every Guest
+          </h2>
+        </div>
+
+        <!-- Summary grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="reveal bg-white rounded-2xl p-6 text-center shadow-card">
+            <svg class="w-8 h-8 mx-auto text-forest-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <p class="mt-3 font-semibold text-sm">Banquet &amp; Conference Halls</p>
+          </div>
+          <div class="reveal bg-white rounded-2xl p-6 text-center shadow-card">
+            <svg class="w-8 h-8 mx-auto text-forest-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <p class="mt-3 font-semibold text-sm">Multi-Cuisine Restaurant</p>
+          </div>
+          <div class="reveal bg-white rounded-2xl p-6 text-center shadow-card">
+            <svg class="w-8 h-8 mx-auto text-forest-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+            <p class="mt-3 font-semibold text-sm">Free Wi-Fi</p>
+          </div>
+          <div class="reveal bg-white rounded-2xl p-6 text-center shadow-card">
+            <svg class="w-8 h-8 mx-auto text-forest-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <p class="mt-3 font-semibold text-sm">24hr Hot Water</p>
+          </div>
+          <div class="reveal bg-white rounded-2xl p-6 text-center shadow-card">
+            <svg class="w-8 h-8 mx-auto text-forest-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 14v6m-3-3h6M6 10h2a2 2 0 000-4H6a2 2 0 00-2 2v8a2 2 0 002 2h2a2 2 0 000-4H6m4 0h10a2 2 0 002-2V6a2 2 0 00-2-2h-2a2 2 0 000 4h2"/></svg>
+            <p class="mt-3 font-semibold text-sm">Currency Exchange</p>
+          </div>
+          <div class="reveal bg-white rounded-2xl p-6 text-center shadow-card">
+            <svg class="w-8 h-8 mx-auto text-forest-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+            <p class="mt-3 font-semibold text-sm">Car Rental</p>
+          </div>
+          <div class="reveal bg-white rounded-2xl p-6 text-center shadow-card">
+            <svg class="w-8 h-8 mx-auto text-forest-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>
+            <p class="mt-3 font-semibold text-sm">Safe Lockers</p>
+          </div>
+          <div class="reveal bg-white rounded-2xl p-6 text-center shadow-card">
+            <svg class="w-8 h-8 mx-auto text-forest-700" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728M12 3v18M5.636 5.636a9 9 0 000 12.728"/></svg>
+            <p class="mt-3 font-semibold text-sm">Doctor on Call</p>
+          </div>
+        </div>
+
+        <div class="reveal text-center mt-12">
+          <button @click="modalOpen = true" type="button"
+                  class="inline-flex items-center gap-2 border-2 border-forest-800 text-forest-800 px-8 py-3.5 rounded-full font-semibold text-sm hover:bg-forest-800 hover:text-cream transition">
+            View All Facilities
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Facilities modal -->
+      <div x-show="modalOpen" x-cloak x-transition.opacity
+           class="fixed inset-0 z-[60] flex items-center justify-center p-4"
+           role="dialog" aria-modal="true" aria-label="All facilities"
+           @keydown.escape.window="modalOpen = false">
+        <div class="absolute inset-0 bg-forest-900/70" @click="modalOpen = false"></div>
+        <div class="relative bg-cream rounded-2xl shadow-soft w-full max-w-3xl max-h-[85vh] overflow-hidden flex flex-col"
+             @click.outside="modalOpen = false">
+          <div class="flex items-center justify-between px-6 sm:px-8 py-5 border-b border-forest-100">
+            <h3 class="font-display text-2xl font-semibold text-forest-900">All Facilities</h3>
+            <button @click="modalOpen = false" type="button" aria-label="Close facilities"
+                    class="p-2 rounded-full hover:bg-forest-100 transition text-charcoal/70">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <div class="overflow-y-auto px-6 sm:px-8 py-7 grid sm:grid-cols-2 gap-8">
+            <div>
+              <h4 class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600 mb-4">General</h4>
+              <ul class="space-y-2.5 text-sm text-charcoal/80">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>24-hour front desk</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Free Wi-Fi throughout the property</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Travel desk &amp; sightseeing assistance</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Car rental &amp; taxi services</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Laundry &amp; dry cleaning</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Currency exchange</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Ample free parking</li>
+              </ul>
+
+              <h4 class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600 mt-8 mb-4">Business</h4>
+              <ul class="space-y-2.5 text-sm text-charcoal/80">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Business centre</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Conference rooms</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Banquet hall</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Mini hall for gatherings</li>
+              </ul>
+
+              <h4 class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600 mt-8 mb-4">Food &amp; Drink</h4>
+              <ul class="space-y-2.5 text-sm text-charcoal/80">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Multi-cuisine restaurant (Kerala, Chinese, Continental, Italian)</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Coffee shop</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>In-room dining</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600 mb-4">Room Amenities</h4>
+              <ul class="space-y-2.5 text-sm text-charcoal/80">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Air-conditioned rooms</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>24-hour hot water</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Television with satellite channels</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>In-room safe locker</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Intercom facility</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Differently-abled friendly room available</li>
+              </ul>
+
+              <h4 class="text-xs uppercase tracking-[0.25em] font-bold text-gold-600 mt-8 mb-4">Safety &amp; Security</h4>
+              <ul class="space-y-2.5 text-sm text-charcoal/80">
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>24-hour security &amp; CCTV</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Doctor on call</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Wheelchair access</li>
+                <li class="flex items-center gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>Fire safety systems</li>
+              </ul>
+
+              <div class="mt-9 bg-forest-50 border border-forest-100 rounded-xl p-5 text-sm text-forest-800">
+                <p class="font-semibold">Need something specific?</p>
+                <p class="mt-1.5 text-forest-700">Call us at <a href="tel:+917790008000" class="underline">+91-7790008000</a> — our team is happy to help.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ROOMS ======================= -->
+    <section id="rooms" class="py-20 lg:py-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
+          <div class="max-w-xl">
+            <p class="reveal text-gold-600 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-3">Rooms &amp; Suites</p>
+            <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-tight">
+              Rest in Comfort, Wake Up to the Hills
+            </h2>
+          </div>
+          <div class="reveal flex items-center gap-3 shrink-0">
+            <button type="button" aria-label="Previous rooms"
+                    class="room-prev w-11 h-11 rounded-full border-2 border-forest-800 text-forest-800 hover:bg-forest-800 hover:text-cream transition flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" aria-label="Next rooms"
+                    class="room-next w-11 h-11 rounded-full border-2 border-forest-800 text-forest-800 hover:bg-forest-800 hover:text-cream transition flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="rooms-track" class="reveal flex gap-7 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4">
+          <!-- Deluxe Room -->
+          <article class="snap-start shrink-0 w-[85%] sm:w-[420px] bg-white rounded-2xl shadow-card hover:shadow-soft transition overflow-hidden flex flex-col">
+            <div class="p-2.5 pb-0">
+              <img src="assets/images/placeholder-room-deluxe-1.jpg" alt="Deluxe Room at Hotel Rohini International" loading="lazy"
+                   class="w-full h-56 object-cover rounded-xl">
+              <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+                <img src="assets/images/placeholder-room-deluxe-2.jpg" alt="Deluxe Room photo 2" loading="lazy" class="w-full h-24 object-cover rounded-lg">
+                <img src="assets/images/placeholder-room-deluxe-3.jpg" alt="Deluxe Room photo 3" loading="lazy" class="w-full h-24 object-cover rounded-lg">
+              </div>
+            </div>
+            <div class="p-7 flex flex-col grow">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-display text-2xl font-semibold text-forest-900">Deluxe Room</h3>
+                <p class="text-xs font-bold text-gold-600 uppercase tracking-wide whitespace-nowrap">[Tariff on Request]</p>
+              </div>
+              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
+                Elegant and restful, with everything you need for a comfortable stay close to nature.
+              </p>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Queen Bed</li>
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Free Wi-Fi</li>
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">24hr Hot Water</li>
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Air Conditioning</li>
+              </ul>
+              <div class="mt-auto pt-6 flex gap-3">
+                <a href="https://wa.me/917790008000?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20the%20Deluxe%20Room%20at%20Hotel%20Rohini%20International"
+                   target="_blank" rel="noopener"
+                   class="flex-1 text-center border-2 border-forest-800 text-forest-800 px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-forest-800 hover:text-cream transition">Enquire</a>
+                <a href="https://wa.me/917790008000?text=Hello%2C%20I%27d%20like%20to%20book%20the%20Deluxe%20Room%20at%20Hotel%20Rohini%20International"
+                   target="_blank" rel="noopener"
+                   class="flex-1 text-center bg-forest-800 text-cream px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-forest-700 transition">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Executive Room -->
+          <article class="snap-start shrink-0 w-[85%] sm:w-[420px] bg-white rounded-2xl shadow-card hover:shadow-soft transition overflow-hidden flex flex-col">
+            <div class="p-2.5 pb-0">
+              <img src="assets/images/placeholder-room-executive-1.jpg" alt="Executive Room at Hotel Rohini International" loading="lazy"
+                   class="w-full h-56 object-cover rounded-xl">
+              <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+                <img src="assets/images/placeholder-room-executive-2.jpg" alt="Executive Room photo 2" loading="lazy" class="w-full h-24 object-cover rounded-lg">
+                <img src="assets/images/placeholder-room-executive-3.jpg" alt="Executive Room photo 3" loading="lazy" class="w-full h-24 object-cover rounded-lg">
+              </div>
+            </div>
+            <div class="p-7 flex flex-col grow">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-display text-2xl font-semibold text-forest-900">Executive Room</h3>
+                <p class="text-xs font-bold text-gold-600 uppercase tracking-wide whitespace-nowrap">[Tariff on Request]</p>
+              </div>
+              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
+                Extra space, a comfortable sitting area and refined touches for the business or leisure traveller.
+              </p>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">King Bed</li>
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Sitting Area</li>
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Free Wi-Fi</li>
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Mini Fridge</li>
+              </ul>
+              <div class="mt-auto pt-6 flex gap-3">
+                <a href="https://wa.me/917790008000?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20the%20Executive%20Room%20at%20Hotel%20Rohini%20International"
+                   target="_blank" rel="noopener"
+                   class="flex-1 text-center border-2 border-forest-800 text-forest-800 px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-forest-800 hover:text-cream transition">Enquire</a>
+                <a href="https://wa.me/917790008000?text=Hello%2C%20I%27d%20like%20to%20book%20the%20Executive%20Room%20at%20Hotel%20Rohini%20International"
+                   target="_blank" rel="noopener"
+                   class="flex-1 text-center bg-forest-800 text-cream px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-forest-700 transition">Book Now</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Suite -->
+          <article class="snap-start shrink-0 w-[85%] sm:w-[420px] bg-white rounded-2xl shadow-card hover:shadow-soft transition overflow-hidden flex flex-col">
+            <div class="p-2.5 pb-0">
+              <img src="assets/images/placeholder-room-suite-1.jpg" alt="Suite at Hotel Rohini International" loading="lazy"
+                   class="w-full h-56 object-cover rounded-xl">
+              <div class="grid grid-cols-2 gap-2.5 mt-2.5">
+                <img src="assets/images/placeholder-room-suite-2.jpg" alt="Suite photo 2" loading="lazy" class="w-full h-24 object-cover rounded-lg">
+                <img src="assets/images/placeholder-room-suite-3.jpg" alt="Suite photo 3" loading="lazy" class="w-full h-24 object-cover rounded-lg">
+              </div>
+            </div>
+            <div class="p-7 flex flex-col grow">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-display text-2xl font-semibold text-forest-900">Suite</h3>
+                <p class="text-xs font-bold text-gold-600 uppercase tracking-wide whitespace-nowrap">[Tariff on Request]</p>
+              </div>
+              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
+                Our most spacious accommodation — a separate living room and premium comforts for a memorable stay.
+              </p>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Living Room</li>
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Bathtub</li>
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Safe Locker</li>
+                <li class="text-xs font-medium bg-forest-50 text-forest-800 border border-forest-100 rounded-full px-3 py-1.5">Free Wi-Fi</li>
+              </ul>
+              <div class="mt-auto pt-6 flex gap-3">
+                <a href="https://wa.me/917790008000?text=Hello%2C%20I%27d%20like%20to%20enquire%20about%20the%20Suite%20at%20Hotel%20Rohini%20International"
+                   target="_blank" rel="noopener"
+                   class="flex-1 text-center border-2 border-forest-800 text-forest-800 px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-forest-800 hover:text-cream transition">Enquire</a>
+                <a href="https://wa.me/917790008000?text=Hello%2C%20I%27d%20like%20to%20book%20the%20Suite%20at%20Hotel%20Rohini%20International"
+                   target="_blank" rel="noopener"
+                   class="flex-1 text-center bg-forest-800 text-cream px-4 py-2.5 rounded-full text-sm font-semibold hover:bg-forest-700 transition">Book Now</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= GALLERY ======================= -->
+    <section id="gallery" class="py-20 lg:py-28 bg-creamdark/60"
+             x-data="{ galleryOpen: false, current: 0, images: [
+               { src: 'assets/images/placeholder-gallery-1.jpg', alt: 'Hotel Rohini International — property view' },
+               { src: 'assets/images/placeholder-gallery-2.jpg', alt: 'Hotel Rohini International — lobby and interiors' },
+               { src: 'assets/images/placeholder-gallery-3.jpg', alt: 'Hotel Rohini International — rooms' },
+               { src: 'assets/images/placeholder-gallery-4.jpg', alt: 'Hotel Rohini International — restaurant' },
+               { src: 'assets/images/placeholder-gallery-5.jpg', alt: 'Hotel Rohini International — gardens' },
+               { src: 'assets/images/placeholder-gallery-6.jpg', alt: 'Hotel Rohini International — banquet hall' },
+               { src: 'assets/images/placeholder-gallery-7.jpg', alt: 'Ponmudi Hills near Hotel Rohini International' },
+               { src: 'assets/images/placeholder-gallery-8.jpg', alt: 'Western Ghats landscape near Vithura' }
+             ] }">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="reveal text-gold-600 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-3">Gallery</p>
+          <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-tight">
+            A Glimpse of the Property
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <template x-for="(img, i) in images" :key="img.src">
+            <button type="button"
+                    class="reveal group relative rounded-2xl overflow-hidden shadow-card focus:outline-none focus:ring-4 focus:ring-forest-300"
+                    @click="current = i; galleryOpen = true"
+                    :class="i % 5 === 0 ? 'col-span-2 row-span-2 min-h-[300px] sm:min-h-[380px]' : 'min-h-[140px] sm:min-h-[180px]'"
+                    :aria-label="'Open photo: ' + img.alt">
+              <img :src="img.src" :alt="img.alt" loading="lazy"
+                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div class="absolute inset-0 bg-forest-900/0 group-hover:bg-forest-900/30 transition flex items-center justify-center">
+                <svg class="w-9 h-9 text-cream opacity-0 group-hover:opacity-100 transition" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
+              </div>
+            </button>
+          </template>
+        </div>
+      </div>
+
+      <!-- Lightbox -->
+      <div x-show="galleryOpen" x-cloak x-transition.opacity
+           class="fixed inset-0 z-[60] flex items-center justify-center p-4"
+           role="dialog" aria-modal="true" aria-label="Photo viewer"
+           @keydown.escape.window="galleryOpen = false"
+           @keydown.arrow-right.window="current = (current + 1) % images.length"
+           @keydown.arrow-left.window="current = (current - 1 + images.length) % images.length">
+        <div class="absolute inset-0 bg-forest-900/90" @click="galleryOpen = false"></div>
+
+        <button type="button" aria-label="Close photo" @click="galleryOpen = false"
+                class="absolute top-5 right-5 z-10 p-2.5 rounded-full bg-cream/10 text-cream hover:bg-cream/20 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+
+        <button type="button" aria-label="Previous photo" @click.stop="current = (current - 1 + images.length) % images.length"
+                class="absolute left-3 sm:left-6 z-10 p-3 rounded-full bg-cream/10 text-cream hover:bg-cream/20 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <button type="button" aria-label="Next photo" @click.stop="current = (current + 1) % images.length"
+                class="absolute right-3 sm:right-6 z-10 p-3 rounded-full bg-cream/10 text-cream hover:bg-cream/20 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+
+        <figure class="relative z-[5] max-w-5xl w-full" @click.outside="galleryOpen = false">
+          <img :src="images[current].src" :alt="images[current].alt"
+               class="w-full max-h-[80vh] object-contain rounded-xl">
+          <figcaption class="mt-4 text-center text-cream/80 text-sm" x-text="images[current].alt + ' — ' + (current + 1) + ' / ' + images.length"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================= REVIEWS ======================= -->
+    <section class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
+          <div class="max-w-xl">
+            <p class="reveal text-gold-600 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-3">Guest Reviews</p>
+            <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-tight">
+              What Our Guests Say
+            </h2>
+          </div>
+          <div class="reveal flex items-center gap-3 shrink-0">
+            <button type="button" aria-label="Previous reviews"
+                    class="review-prev w-11 h-11 rounded-full border-2 border-forest-800 text-forest-800 hover:bg-forest-800 hover:text-cream transition flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" aria-label="Next reviews"
+                    class="review-next w-11 h-11 rounded-full border-2 border-forest-800 text-forest-800 hover:bg-forest-800 hover:text-cream transition flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="reviews-track" class="reveal flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4">
+          <div class="snap-start shrink-0 w-[85%] sm:w-[380px] bg-white rounded-2xl p-7 shadow-card">
+            <div class="flex items-center gap-1 text-gold-500">
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+            </div>
+            <p class="mt-4 text-sm text-charcoal/75 leading-relaxed italic">
+              [INSERT REAL REVIEW] — please replace with an actual guest review before launch.
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center font-semibold">G</div>
+              <div>
+                <p class="text-sm font-semibold text-forest-900">[Guest Name]</p>
+                <p class="text-xs text-charcoal/50">[Source / date]</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="snap-start shrink-0 w-[85%] sm:w-[380px] bg-white rounded-2xl p-7 shadow-card">
+            <div class="flex items-center gap-1 text-gold-500">
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+            </div>
+            <p class="mt-4 text-sm text-charcoal/75 leading-relaxed italic">
+              [INSERT REAL REVIEW] — please replace with an actual guest review before launch.
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center font-semibold">G</div>
+              <div>
+                <p class="text-sm font-semibold text-forest-900">[Guest Name]</p>
+                <p class="text-xs text-charcoal/50">[Source / date]</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="snap-start shrink-0 w-[85%] sm:w-[380px] bg-white rounded-2xl p-7 shadow-card">
+            <div class="flex items-center gap-1 text-gold-500">
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+            </div>
+            <p class="mt-4 text-sm text-charcoal/75 leading-relaxed italic">
+              [INSERT REAL REVIEW] — please replace with an actual guest review before launch.
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center font-semibold">G</div>
+              <div>
+                <p class="text-sm font-semibold text-forest-900">[Guest Name]</p>
+                <p class="text-xs text-charcoal/50">[Source / date]</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="snap-start shrink-0 w-[85%] sm:w-[380px] bg-white rounded-2xl p-7 shadow-card">
+            <div class="flex items-center gap-1 text-gold-500">
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+              <svg class="w-4.5 h-4.5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.05 2.93c.3-.92 1.6-.92 1.9 0l1.4 4.3a1 1 0 00.95.69h4.52c.97 0 1.37 1.24.59 1.81l-3.66 2.66a1 1 0 00-.36 1.12l1.4 4.3c.3.92-.76 1.69-1.54 1.12l-3.66-2.66a1 1 0 00-1.18 0l-3.66 2.66c-.78.57-1.83-.2-1.54-1.12l1.4-4.3a1 1 0 00-.36-1.12L2.59 9.73c-.78-.57-.38-1.81.6-1.81h4.5a1 1 0 00.96-.69l1.4-4.3z"/></svg>
+            </div>
+            <p class="mt-4 text-sm text-charcoal/75 leading-relaxed italic">
+              [INSERT REAL REVIEW] — please replace with an actual guest review before launch.
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center font-semibold">G</div>
+              <div>
+                <p class="text-sm font-semibold text-forest-900">[Guest Name]</p>
+                <p class="text-xs text-charcoal/50">[Source / date]</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ATTRACTIONS ======================= -->
+    <section id="attractions" class="py-20 lg:py-28 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
+          <div class="max-w-xl">
+            <p class="reveal text-gold-600 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-3">Nearby Attractions</p>
+            <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-tight">
+              Explore the Western Ghats Around Us
+            </h2>
+          </div>
+          <div class="reveal flex items-center gap-3 shrink-0">
+            <button type="button" aria-label="Previous attractions"
+                    class="attr-prev w-11 h-11 rounded-full border-2 border-forest-800 text-forest-800 hover:bg-forest-800 hover:text-cream transition flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" aria-label="Next attractions"
+                    class="attr-next w-11 h-11 rounded-full border-2 border-forest-800 text-forest-800 hover:bg-forest-800 hover:text-cream transition flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="attr-track" class="reveal flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4">
+          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
+            <div class="relative h-48">
+              <img src="assets/images/placeholder-attraction-ponmudi.jpg" alt="Ponmudi Hills" loading="lazy" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">~20 km</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-semibold text-forest-900">Ponmudi Hills</h3>
+              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
+                Misty hill station with winding roads, tea gardens, trekking trails and panoramic viewpoints — the crown of the region.
+              </p>
+            </div>
+          </article>
+
+          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
+            <div class="relative h-48">
+              <img src="assets/images/placeholder-attraction-peppara.jpg" alt="Peppara Wildlife Sanctuary" loading="lazy" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">~15 km</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-semibold text-forest-900">Peppara Wildlife Sanctuary</h3>
+              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
+                Dense evergreen forests home to elephants, sambar and rare birds, with the serene Peppara dam reservoir.
+              </p>
+            </div>
+          </article>
+
+          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
+            <div class="relative h-48">
+              <img src="assets/images/placeholder-attraction-agasthya.jpg" alt="Agasthyarkoodam" loading="lazy" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">~30 km</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-semibold text-forest-900">Agasthyarkoodam</h3>
+              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
+                The second-highest peak in Kerala, part of the Agasthyamala Biosphere Reserve — a bucket-list trek for nature lovers.
+              </p>
+            </div>
+          </article>
+
+          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
+            <div class="relative h-48">
+              <img src="assets/images/placeholder-attraction-neyyar.jpg" alt="Neyyar Dam" loading="lazy" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">~35 km</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-semibold text-forest-900">Neyyar Dam</h3>
+              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
+                Picturesque dam and reservoir with a lion safari park, deer park and boating — great for a family day out.
+              </p>
+            </div>
+          </article>
+
+          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
+            <div class="relative h-48">
+              <img src="assets/images/placeholder-attraction-goldenvalley.jpg" alt="Golden Valley, Ponmudi" loading="lazy" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">~23 km</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-semibold text-forest-900">Golden Valley</h3>
+              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
+                A scenic riverside spot on the way to Ponmudi, perfect for picnics, splashing in the shallow Kallar river and photography.
+              </p>
+            </div>
+          </article>
+
+          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
+            <div class="relative h-48">
+              <img src="assets/images/placeholder-attraction-trivandrum.jpg" alt="Thiruvananthapuram city" loading="lazy" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">~30 km</span>
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-xl font-semibold text-forest-900">Thiruvananthapuram City</h3>
+              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
+                Kerala&rsquo;s capital — Sree Padmanabhaswamy Temple, Napier Museum, Kovalam Beach and vibrant local markets.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FAQ ======================= -->
+    <section class="py-20 lg:py-28">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <p class="reveal text-gold-600 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-3">Good to Know</p>
+          <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-tight">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="space-y-4" x-data="{ open: 1 }">
+          <div class="reveal bg-white rounded-2xl shadow-card overflow-hidden">
+            <button @click="open = (open === 1 ? 0 : 1)" type="button"
+                    class="w-full flex items-center justify-between gap-4 px-6 sm:px-8 py-5 text-left"
+                    :aria-expanded="open === 1">
+              <span class="font-semibold text-forest-900">What are the check-in and check-out times?</span>
+              <svg class="w-5 h-5 shrink-0 text-forest-700 transition-transform" :class="open === 1 ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="open === 1" x-collapse>
+              <p class="px-6 sm:px-8 pb-6 text-sm text-charcoal/70 leading-relaxed">
+                Check-in is from <strong>12:00 PM</strong> and check-out is at <strong>11:00 AM</strong>.
+                Early check-in or late check-out may be arranged subject to availability — please
+                contact our front desk in advance.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal bg-white rounded-2xl shadow-card overflow-hidden">
+            <button @click="open = (open === 2 ? 0 : 2)" type="button"
+                    class="w-full flex items-center justify-between gap-4 px-6 sm:px-8 py-5 text-left"
+                    :aria-expanded="open === 2">
+              <span class="font-semibold text-forest-900">How far is the hotel from the airport and the city?</span>
+              <svg class="w-5 h-5 shrink-0 text-forest-700 transition-transform" :class="open === 2 ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="open === 2" x-collapse>
+              <p class="px-6 sm:px-8 pb-6 text-sm text-charcoal/70 leading-relaxed">
+                Hotel Rohini International is located in Vithura, about <strong>35 km</strong> from
+                Thiruvananthapuram International Airport and roughly <strong>30 km</strong> from the
+                city centre. Taxi and car-rental services are available through our travel desk.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal bg-white rounded-2xl shadow-card overflow-hidden">
+            <button @click="open = (open === 3 ? 0 : 3)" type="button"
+                    class="w-full flex items-center justify-between gap-4 px-6 sm:px-8 py-5 text-left"
+                    :aria-expanded="open === 3">
+              <span class="font-semibold text-forest-900">Is parking available at the hotel?</span>
+              <svg class="w-5 h-5 shrink-0 text-forest-700 transition-transform" :class="open === 3 ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="open === 3" x-collapse>
+              <p class="px-6 sm:px-8 pb-6 text-sm text-charcoal/70 leading-relaxed">
+                Yes — complimentary parking is available on the premises for all in-house guests,
+                with space for cars, buses and tourist vehicles.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal bg-white rounded-2xl shadow-card overflow-hidden">
+            <button @click="open = (open === 4 ? 0 : 4)" type="button"
+                    class="w-full flex items-center justify-between gap-4 px-6 sm:px-8 py-5 text-left"
+                    :aria-expanded="open === 4">
+              <span class="font-semibold text-forest-900">What cuisines does the restaurant serve?</span>
+              <svg class="w-5 h-5 shrink-0 text-forest-700 transition-transform" :class="open === 4 ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="open === 4" x-collapse>
+              <p class="px-6 sm:px-8 pb-6 text-sm text-charcoal/70 leading-relaxed">
+                Our in-house restaurant offers a delightful mix of <strong>Kerala</strong>,
+                <strong>Chinese</strong>, <strong>Continental</strong> and <strong>Italian</strong>
+                cuisine, along with a coffee shop for light bites and beverages.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal bg-white rounded-2xl shadow-card overflow-hidden">
+            <button @click="open = (open === 5 ? 0 : 5)" type="button"
+                    class="w-full flex items-center justify-between gap-4 px-6 sm:px-8 py-5 text-left"
+                    :aria-expanded="open === 5">
+              <span class="font-semibold text-forest-900">How do I book a room?</span>
+              <svg class="w-5 h-5 shrink-0 text-forest-700 transition-transform" :class="open === 5 ? 'rotate-180' : ''" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div x-show="open === 5" x-collapse>
+              <p class="px-6 sm:px-8 pb-6 text-sm text-charcoal/70 leading-relaxed">
+                You can book instantly by messaging us on WhatsApp at
+                <a href="https://wa.me/917790008000" class="text-forest-700 underline">+91-7790008000</a>,
+                calling <a href="tel:+917790008000" class="text-forest-700 underline">+91-7790008000</a>,
+                or using the contact form below. Our team will confirm availability right away.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CONTACT ======================= -->
+    <section id="contact" class="py-20 lg:py-28 bg-creamdark/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <p class="reveal text-gold-600 text-xs sm:text-sm tracking-[0.3em] uppercase font-semibold mb-3">Contact</p>
+          <h2 class="reveal font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-forest-900 leading-tight">
+            Get in Touch With Us
+          </h2>
+          <p class="reveal mt-4 text-charcoal/70">
+            Questions, bookings or a special request — we&rsquo;d love to hear from you.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-10">
+          <!-- Contact info -->
+          <div class="reveal lg:col-span-2 space-y-5">
+            <div class="bg-white rounded-2xl p-6 shadow-card flex items-start gap-4">
+              <div class="w-11 h-11 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-forest-900">Address</h3>
+                <p class="mt-1 text-sm text-charcoal/70">Vithura, Thiruvananthapuram,<br>Kerala - 51, India</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-card flex items-start gap-4">
+              <div class="w-11 h-11 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-forest-900">Phone</h3>
+                <p class="mt-1 text-sm text-charcoal/70">
+                  <a href="tel:+917790008000" class="hover:text-forest-700 transition">+91-7790008000</a><br>
+                  <a href="tel:+917034357336" class="hover:text-forest-700 transition">+91-7034357336</a>
+                </p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-6 shadow-card flex items-start gap-4">
+              <div class="w-11 h-11 rounded-full bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-forest-900">Email</h3>
+                <p class="mt-1 text-sm text-charcoal/70">
+                  <a href="mailto:rohinivithura@gmail.com" class="hover:text-forest-700 transition">rohinivithura@gmail.com</a>
+                </p>
+              </div>
+            </div>
+            <a href="https://wa.me/917790008000" target="_blank" rel="noopener"
+               class="flex items-center justify-center gap-2.5 bg-[#25D366] text-white px-6 py-4 rounded-2xl font-semibold shadow-card hover:opacity-90 transition">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Book via WhatsApp
+            </a>
+          </div>
+
+          <!-- Form -->
+          <div class="reveal lg:col-span-3">
+            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST"
+                  class="bg-white rounded-2xl p-7 sm:p-9 shadow-card space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="cf-name" class="block text-sm font-semibold text-forest-900 mb-1.5">Full Name *</label>
+                  <input id="cf-name" name="name" type="text" required placeholder="Your name"
+                         class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                </div>
+                <div>
+                  <label for="cf-email" class="block text-sm font-semibold text-forest-900 mb-1.5">Email *</label>
+                  <input id="cf-email" name="email" type="email" required placeholder="you@example.com"
+                         class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                </div>
+              </div>
+              <div>
+                <label for="cf-phone" class="block text-sm font-semibold text-forest-900 mb-1.5">Phone</label>
+                <input id="cf-phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX"
+                       class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+              </div>
+              <div>
+                <label for="cf-message" class="block text-sm font-semibold text-forest-900 mb-1.5">Message *</label>
+                <textarea id="cf-message" name="message" rows="5" required placeholder="Tell us about your stay, dates, number of guests..."
+                          class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition resize-none"></textarea>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center gap-4 pt-1">
+                <button type="submit"
+                        class="w-full sm:w-auto bg-forest-800 text-cream px-9 py-3.5 rounded-full font-semibold text-sm hover:bg-forest-700 transition shadow-soft">
+                  Send Message
+                </button>
+                <p class="text-xs text-charcoal/50">Or reach us directly at <a href="tel:+917790008000" class="underline hover:text-forest-700">+91-7790008000</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="reveal mt-12 rounded-2xl overflow-hidden shadow-soft border border-forest-100">
+          <iframe title="Hotel Rohini International on Google Maps — Vithura, Thiruvananthapuram"
+                  src="https://www.google.com/maps?q=Vithura,+Thiruvananthapuram,+Kerala&output=embed"
+                  class="w-full h-[380px]" style="border:0" loading="lazy" allowfullscreen
+                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="bg-forest-900 text-cream/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-cream/10 flex items-center justify-center font-display text-xl font-bold">R</div>
+          <div class="leading-tight">
+            <p class="font-display text-lg font-semibold text-cream">Hotel Rohini</p>
+            <p class="text-[10px] tracking-[0.28em] uppercase text-gold-300">International</p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed text-cream/70">
+          The first and only 4-star hotel in Vithura — at the gateway to
+          Ponmudi Hills and the Western Ghats.
+        </p>
+      </div>
+
+      <!-- Quick links -->
+      <div>
+        <h4 class="font-display text-lg font-semibold text-cream mb-4">Quick Links</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#home" class="hover:text-gold-300 transition">Home</a></li>
+          <li><a href="#rooms" class="hover:text-gold-300 transition">Rooms</a></li>
+          <li><a href="#facilities" class="hover:text-gold-300 transition">Facilities</a></li>
+          <li><a href="#gallery" class="hover:text-gold-300 transition">Gallery</a></li>
+          <li><a href="#attractions" class="hover:text-gold-300 transition">Attractions</a></li>
+          <li><a href="#contact" class="hover:text-gold-300 transition">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-display text-lg font-semibold text-cream mb-4">Contact</h4>
+        <ul class="space-y-3 text-sm text-cream/70">
+          <li class="flex gap-2.5">
+            <svg class="w-5 h-5 shrink-0 text-gold-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Vithura, Thiruvananthapuram, Kerala - 51, India
+          </li>
+          <li class="flex gap-2.5">
+            <svg class="w-5 h-5 shrink-0 text-gold-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            <span><a href="tel:+917790008000" class="hover:text-gold-300 transition">+91-7790008000</a><br><a href="tel:+917034357336" class="hover:text-gold-300 transition">+91-7034357336</a></span>
+          </li>
+          <li class="flex gap-2.5">
+            <svg class="w-5 h-5 shrink-0 text-gold-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <a href="mailto:rohinivithura@gmail.com" class="hover:text-gold-300 transition">rohinivithura@gmail.com</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- WhatsApp / social -->
+      <div>
+        <h4 class="font-display text-lg font-semibold text-cream mb-4">Book Direct</h4>
+        <p class="text-sm text-cream/70 mb-4">Message us on WhatsApp for instant booking assistance and best rates.</p>
+        <a href="https://wa.me/917790008000" target="_blank" rel="noopener"
+           class="inline-flex items-center gap-2 bg-[#25D366] text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:opacity-90 transition">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+        <p class="mt-4 text-xs text-cream/50">Phone: +91-7790008000</p>
+      </div>
+    </div>
+
+    <div class="border-t border-cream/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream/50">
+        <p>&copy; 2026 Hotel Rohini International, Vithura. All rights reserved.</p>
+        <p>Redefining Luxury, with the Flavours and Ambience of Ponmudi Hills.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
