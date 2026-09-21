@@ -48,3 +48,16 @@
 - [ ] Performance (lazy-load images, minimal JS)
 - [ ] SEO meta + Open Graph tags verified
 - [ ] Cross-check: no Casa In Suites branding/text/images anywhere
+
+## Session Log — 21 Sep 2026: UI refinements & fixes (applied)
+- [x] Hero: static image → 6-slide auto-playing crossfade slideshow (5s interval, prev/next arrows, dot indicators; timer resets on manual navigation; slide 1 static for no-flash pre-Alpine)
+- [x] Navbar: replaced text wordmark with logo image `assets/images/rohini_logo_small_trans.png`
+- [x] Navbar: added WhatsApp icon button beside "Book Now" (green round button → `wa.me/917790008000`, visible on mobile too)
+- [x] Attractions: cards converted to photo-overlay style — clean hover (image zoom, gradient deepen, title → gold, detail chips fade/slide in; opacity/transform only, no layout shift)
+- [x] Attractions: tiles clickable → split detail modal (photo left / details right, quick-facts grid: Distance, Type, Highlights, Best for; "Get Directions" Google Maps + "Plan a Visit" WhatsApp CTAs; ESC/backdrop/X close; body scroll lock; aria-modal)
+- [x] Attractions: section refactored to one Alpine data array (8 places, verified distances from audit) driving both cards and modal
+- [x] `main.js`: carousel `step()` selector updated to skip un-rendered `<template>` (`:scope > article, :scope > div`)
+- [x] `main.css`: added `prefers-reduced-motion` support
+- [x] README: hero slideshow placeholder notes updated
+- [x] Contact: Google Map embed pointed at real "Hotel Rohini International" pin (old query-embed commented out)
+- Note: attractions changes were reverted once (file left in a mixed state with an `h-[40px]` typo on the first card) — re-applied same session; verify in browser before Phase 5.

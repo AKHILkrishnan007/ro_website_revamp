@@ -34,7 +34,8 @@ hotel-rohini-redesign/
 ### Images
 | Placeholder | Where used | What to replace with |
 |---|---|---|
-| `placeholder-hero.jpg` | Hero background | Real high-res photo of the property or Ponmudi Hills |
+| `placeholder-hero.jpg` | Hero slideshow (slide 1 of 6) | Real high-res photo of the property or Ponmudi Hills |
+| `placeholder-gallery-1/2/4/6.jpg`, `placeholder-nature.jpg` | Hero slideshow (slides 2–6) | Real photos: property, lobby, restaurant, banquet, Ponmudi Hills |
 | `placeholder-about-1.jpg` | About section (large stacked image) | Real exterior photo of the hotel |
 | `placeholder-about-2.jpg` | About section (small stacked image) | Real photo — Ponmudi Hills / surroundings |
 | `placeholder-stay.jpg` | Feature card "Stay & Relax" | Real photo of a hotel room |

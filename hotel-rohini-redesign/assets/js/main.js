@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!trackEl) return;
 
     const step = () => {
-      const card = trackEl.querySelector(':scope > *');
+      const card = trackEl.querySelector(':scope > article, :scope > div');
       return card ? card.getBoundingClientRect().width + 28 : 400; // 28px = gap-7
     };
 

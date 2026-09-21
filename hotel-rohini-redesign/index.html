@@ -92,13 +92,10 @@
   <header x-data="{ mobileOpen: false }" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-cream/95 backdrop-blur border-b border-forest-100"
           @scroll.window="scrolled = window.scrollY > 24">
     <nav class="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 h-20">
-      <!-- Logo / Name -->
-      <a href="#home" class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-full bg-forest-800 text-cream flex items-center justify-center font-display text-2xl font-bold">R</div>
-        <div class="leading-tight">
-          <p class="font-display text-xl sm:text-2xl font-semibold text-forest-900">Hotel Rohini</p>
-          <p class="text-[11px] tracking-[0.28em] uppercase text-gold-600 font-medium">International</p>
-        </div>
+      <!-- Logo -->
+      <a href="#home" class="flex items-center">
+        <img src="assets/images/rohini_logo_small_trans.png" alt="Hotel Rohini International logo"
+             class="h-12 sm:h-14 w-auto" fetchpriority="high">
       </a>
 
       <!-- Desktop links -->
@@ -116,6 +113,11 @@
         <a href="https://wa.me/917790008000" target="_blank" rel="noopener"
            class="hidden sm:inline-flex items-center gap-2 bg-forest-800 text-cream px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-forest-700 transition shadow-soft">
           Book Now
+        </a>
+        <a href="https://wa.me/917790008000" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"
+           class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#25D366] text-white hover:bg-[#1EBE5A] transition shadow-soft"
+           title="WhatsApp">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </a>
         <button @click="mobileOpen = !mobileOpen" class="lg:hidden p-2 text-forest-900" aria-label="Toggle menu" :aria-expanded="mobileOpen">
           <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -143,9 +145,38 @@
 
   <main id="home">
     <!-- ======================= HERO ======================= -->
-    <section class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+    <section x-data="{
+        slides: [
+          { src: 'assets/images/placeholder-hero.jpg', alt: 'Hotel Rohini International — property view near Ponmudi Hills' },
+          { src: 'assets/images/placeholder-gallery-1.jpg', alt: 'Hotel Rohini International — property view' },
+          { src: 'assets/images/placeholder-gallery-2.jpg', alt: 'Hotel Rohini International — lobby and interiors' },
+          { src: 'assets/images/placeholder-gallery-4.jpg', alt: 'Hotel Rohini International — restaurant' },
+          { src: 'assets/images/placeholder-gallery-6.jpg', alt: 'Hotel Rohini International — banquet hall' },
+          { src: 'assets/images/placeholder-nature.jpg', alt: 'Ponmudi Hills — Western Ghats near Vithura' }
+        ],
+        index: 0,
+        timer: null,
+        start() {
+          clearInterval(this.timer);
+          this.timer = setInterval(() => { this.index = (this.index + 1) % this.slides.length; }, 5000);
+        },
+        next() { this.index = (this.index + 1) % this.slides.length; this.start(); },
+        prev() { this.index = (this.index - 1 + this.slides.length) % this.slides.length; this.start(); },
+        go(i) { this.index = i; this.start(); }
+      }" x-init="start()"
+      role="region" aria-label="Photo slideshow"
+      class="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+
       <img src="assets/images/placeholder-hero.jpg" alt="Hotel Rohini International — property view near Ponmudi Hills"
-           class="absolute inset-0 w-full h-full object-cover" fetchpriority="high">
+           class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
+           :class="index === 0 ? 'opacity-100' : 'opacity-0'" fetchpriority="high">
+
+      <template x-for="(s, i) in slides.slice(1)" :key="s.src">
+        <img :src="s.src" :alt="s.alt"
+             class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
+             :class="index === i + 1 ? 'opacity-100' : 'opacity-0'">
+      </template>
+
       <div class="absolute inset-0 bg-gradient-to-b from-forest-900/70 via-forest-900/40 to-forest-900/75"></div>
 
       <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center pt-28 pb-24">
@@ -167,6 +198,26 @@
             Explore Rooms
           </a>
         </div>
+      </div>
+
+      <!-- slideshow controls -->
+      <button type="button" aria-label="Previous slide" @click="prev()"
+              class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-forest-900/30 text-cream hover:bg-forest-900/50 transition backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-gold-300">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+      <button type="button" aria-label="Next slide" @click="next()"
+              class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-forest-900/30 text-cream hover:bg-forest-900/50 transition backdrop-blur-sm focus:outline-none focus:ring-2 focus:ring-gold-300">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- dots -->
+      <div class="absolute bottom-16 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2.5">
+        <template x-for="(s, i) in slides" :key="'dot-' + s.src">
+          <button type="button" @click="go(i)" :aria-label="'Go to slide ' + (i + 1)"
+                  :aria-current="index === i ? 'true' : 'false'"
+                  class="h-2.5 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-gold-300"
+                  :class="index === i ? 'w-7 bg-gold-400' : 'w-2.5 bg-cream/50 hover:bg-cream/80'"></button>
+        </template>
       </div>
 
       <!-- scroll hint -->
@@ -935,7 +986,148 @@
     </section>
 
     <!-- ======================= ATTRACTIONS ======================= -->
-    <section id="attractions" class="py-20 lg:py-28 overflow-hidden">
+    <section id="attractions" class="py-20 lg:py-28 overflow-hidden"
+             x-data="{
+               view: null,
+               attractions: [
+                 {
+                   src: 'assets/images/placeholder-attraction-ponmudi.jpg',
+                   alt: 'Ponmudi Hills',
+                   title: 'Ponmudi Hills',
+                   km: 23,
+                   desc: 'Known as The Golden Crown — winding roads through rubber and tea plantations lead to misty viewpoints with a majestic view of the Western Ghats and the Agasthyarkoodam peak.',
+                   chips: ['Hill station', 'Viewpoints and tea estates'],
+                   long: 'One of the most scenic hill stations in Kerala, Ponmudi rises about 1,000 metres into the Western Ghats. The drive from Vithura winds through rubber and tea plantations to misty viewpoints and walking trails, with the Agasthyarkoodam peak visible on clear days.',
+                   facts: [
+                     { label: 'Distance', value: '23 km from the hotel' },
+                     { label: 'Type', value: 'Hill station' },
+                     { label: 'Highlights', value: 'Viewpoints, tea estates, trekking trails' },
+                     { label: 'Best for', value: 'Day trips and photography' }
+                   ],
+                   maps: 'https://www.google.com/maps/search/?api=1&amp;query=Ponmudi%20Hills%2C%20Kerala',
+                   wa: 'https://wa.me/917790008000?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20visit%20to%20Ponmudi%20Hills.'
+                 },
+                 {
+                   src: 'assets/images/placeholder-attraction-kallar.jpg',
+                   alt: 'Kallar, the stone river',
+                   title: 'Kallar',
+                   km: 9,
+                   desc: 'Known as the Stone River in Malayalam — a great picnic spot on the way to Ponmudi, where the Kallar river flows over big rounded boulders.',
+                   chips: ['Picnic spot', 'River over boulders'],
+                   long: 'The Stone River of Kerala — the Kallar river tumbles over huge rounded boulders just 9 km from the hotel. A favourite family picnic spot on the way to Ponmudi, and the starting point of the trek to Meenmutty Falls.',
+                   facts: [
+                     { label: 'Distance', value: '9 km from the hotel' },
+                     { label: 'Type', value: 'Picnic spot' },
+                     { label: 'Highlights', value: 'River over boulders, easy access' },
+                     { label: 'Best for', value: 'Families and nature lovers' }
+                   ],
+                   maps: 'https://www.google.com/maps/search/?api=1&amp;query=Kallar%2C%20Vithura%2C%20Kerala',
+                   wa: 'https://wa.me/917790008000?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20visit%20to%20Kallar.'
+                 },
+                 {
+                   src: 'assets/images/placeholder-attraction-meenmutty.jpg',
+                   alt: 'Meenmutty Waterfalls',
+                   title: 'Meenmutty Waterfalls',
+                   km: 10,
+                   desc: 'A scenic 2 km trek from Kallar leads to the Meenmutty Falls and Golden Valley — another 2 km takes you to the enchanting Kombaikani Falls.',
+                   chips: ['Waterfall', '2 km trek from Kallar'],
+                   long: 'A scenic 2 km forest trek from Kallar leads to Meenmutty Falls and Golden Valley; another 2 km takes you to Kombaikani Falls. Cool pools and forest cascades reward the walk — wear comfortable shoes and keep a little time in hand.',
+                   facts: [
+                     { label: 'Distance', value: '10 km from the hotel' },
+                     { label: 'Type', value: 'Waterfall' },
+                     { label: 'Highlights', value: 'Golden Valley and Kombaikani Falls' },
+                     { label: 'Best for', value: 'Trekkers and adventure lovers' }
+                   ],
+                   maps: 'https://www.google.com/maps/search/?api=1&amp;query=Meenmutty%20Waterfalls%2C%20Kallar%2C%20Kerala',
+                   wa: 'https://wa.me/917790008000?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20visit%20to%20Meenmutty%20Waterfalls.'
+                 },
+                 {
+                   src: 'assets/images/placeholder-attraction-peppara.jpg',
+                   alt: 'Peppara Wildlife Sanctuary',
+                   title: 'Peppara Dam and Wildlife Sanctuary',
+                   km: 22,
+                   desc: 'Home to herds of elephants, gaur, sambar and wild boar, with birds like the Malabar Grey Hornbill — a serene afternoon near the dam shore awaits.',
+                   chips: ['Wildlife sanctuary', 'Elephants, gaur and hornbills'],
+                   long: 'Part of the Agasthyamala Biosphere Reserve, Peppara protects elephants, gaur, sambar and wild boar. Birders come for the Malabar Grey Hornbill and other forest species, and the dam shore makes a serene spot for a slow afternoon.',
+                   facts: [
+                     { label: 'Distance', value: '22 km from the hotel' },
+                     { label: 'Type', value: 'Wildlife sanctuary' },
+                     { label: 'Highlights', value: 'Elephants, gaur, Malabar Grey Hornbill' },
+                     { label: 'Best for', value: 'Wildlife and birding enthusiasts' }
+                   ],
+                   maps: 'https://www.google.com/maps/search/?api=1&amp;query=Peppara%20Wildlife%20Sanctuary%2C%20Kerala',
+                   wa: 'https://wa.me/917790008000?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20visit%20to%20Peppara%20Wildlife%20Sanctuary.'
+                 },
+                 {
+                   src: 'assets/images/placeholder-attraction-bonacaud.jpg',
+                   alt: 'Bonacaud tea estate',
+                   title: 'Bonacaud',
+                   km: 20,
+                   desc: 'The base of the legendary Agasthyarkoodam peak — starting point of the famed trek (special forest department permission required).',
+                   chips: ['Trekking base', 'Agasthyarkoodam peak'],
+                   long: 'Bonacaud is the traditional base for the famed Agasthyarkoodam trek, deep in tea-estate country. The climb is seasonal and requires special forest department permission — ask at reception and we can help you plan it.',
+                   facts: [
+                     { label: 'Distance', value: '20 km from the hotel' },
+                     { label: 'Type', value: 'Trekking base' },
+                     { label: 'Highlights', value: 'Agasthyarkoodam trek (permit required)' },
+                     { label: 'Best for', value: 'Experienced trekkers' }
+                   ],
+                   maps: 'https://www.google.com/maps/search/?api=1&amp;query=Bonacaud%2C%20Kerala',
+                   wa: 'https://wa.me/917790008000?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20visit%20to%20Bonacaud.'
+                 },
+                 {
+                   src: 'assets/images/placeholder-attraction-koyikkal.jpg',
+                   alt: 'Koyikkal Palace',
+                   title: 'Koyikkal Palace',
+                   km: 16,
+                   desc: 'A summer retreat of the Venad royals from the 1600s, now a famous Folklore and Numismatics Museum housing the rare Chandravalayam instrument.',
+                   chips: ['Historic palace', 'Folklore and coin museum'],
+                   long: 'Built as a summer retreat for the Venad royals in the 1600s, Koyikkal Palace now houses the Folklore and Numismatics Museums. Do not miss the Chandravalayam, a rare musical instrument unique to the region.',
+                   facts: [
+                     { label: 'Distance', value: '16 km from the hotel' },
+                     { label: 'Type', value: 'Historic palace' },
+                     { label: 'Highlights', value: 'Folklore and coin museums, Chandravalayam' },
+                     { label: 'Best for', value: 'History and culture lovers' }
+                   ],
+                   maps: 'https://www.google.com/maps/search/?api=1&amp;query=Koyikkal%20Palace%2C%20Nedumangad%2C%20Kerala',
+                   wa: 'https://wa.me/917790008000?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20visit%20to%20Koyikkal%20Palace.'
+                 },
+                 {
+                   src: 'assets/images/placeholder-attraction-temple.jpg',
+                   alt: 'Sree Padmanabhaswamy Temple',
+                   title: 'Padmanabha Swamy Temple',
+                   km: 35,
+                   desc: 'The iconic Lord Vishnu temple in the heart of Thiruvananthapuram — a must-visit for pilgrims and history lovers alike.',
+                   chips: ['Pilgrimage', 'Iconic Vishnu temple'],
+                   long: 'The iconic Lord Vishnu temple of Thiruvananthapuram, famed for its Dravidian architecture and renowned treasure vaults. Combine a visit with a day in the city — museums, the zoo and shopping are close by.',
+                   facts: [
+                     { label: 'Distance', value: '35 km from the hotel' },
+                     { label: 'Type', value: 'Pilgrimage' },
+                     { label: 'Highlights', value: 'Dravidian architecture, city landmark' },
+                     { label: 'Best for', value: 'Pilgrims and heritage lovers' }
+                   ],
+                   maps: 'https://www.google.com/maps/search/?api=1&amp;query=Sree%20Padmanabhaswamy%20Temple%2C%20Thiruvananthapuram',
+                   wa: 'https://wa.me/917790008000?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20visit%20to%20the%20Padmanabha%20Swamy%20Temple.'
+                 },
+                 {
+                   src: 'assets/images/placeholder-attraction-kovalam.jpg',
+                   alt: 'Kovalam Beach',
+                   title: 'Kovalam',
+                   km: 45,
+                   desc: 'World-renowned crescent beaches with calm waters ideal for sea bathing — sunsets, Ayurveda and catamaran cruises by the sea.',
+                   chips: ['Beach', 'Swimming and Ayurveda'],
+                   long: 'Three crescent beaches — Lighthouse, Hawah and Samudra — make Kovalam one of the best-known beach towns in India. Calm waters suit sea bathing, and the evenings bring sunset catamaran cruises and Ayurveda by the shore.',
+                   facts: [
+                     { label: 'Distance', value: '45 km from the hotel' },
+                     { label: 'Type', value: 'Beach' },
+                     { label: 'Highlights', value: 'Swimming, sunsets, catamaran cruises' },
+                     { label: 'Best for', value: 'Beach and sunset lovers' }
+                   ],
+                   maps: 'https://www.google.com/maps/search/?api=1&amp;query=Kovalam%20Beach%2C%20Kerala',
+                   wa: 'https://wa.me/917790008000?text=Hi%2C%20I%20would%20like%20to%20plan%20a%20visit%20to%20Kovalam.'
+                 }
+               ]
+             }">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
           <div class="max-w-xl">
@@ -957,118 +1149,86 @@
         </div>
 
         <div id="attr-track" class="reveal flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4">
-          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
-            <div class="relative h-48">
-              <img src="assets/images/placeholder-attraction-ponmudi.jpg" alt="Ponmudi Hills" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">23 km</span>
-            </div>
-            <div class="p-6">
-              <h3 class="font-display text-xl font-semibold text-forest-900">Ponmudi Hills</h3>
-              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
-                "The Golden Crown" — winding roads through rubber and tea plantations lead to misty viewpoints
-                with a majestic view of the Western Ghats and the Agasthyarkoodam peak.
-              </p>
-            </div>
-          </article>
-
-          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
-            <div class="relative h-48">
-              <img src="assets/images/placeholder-attraction-kallar.jpg" alt="Kallar, the stone river" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">9 km</span>
-            </div>
-            <div class="p-6">
-              <h3 class="font-display text-xl font-semibold text-forest-900">Kallar</h3>
-              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
-                "Stone River" in Malayalam — a great picnic spot on the way to Ponmudi, where the Kallar
-                river flows over big rounded boulders.
-              </p>
-            </div>
-          </article>
-
-          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
-            <div class="relative h-48">
-              <img src="assets/images/placeholder-attraction-meenmutty.jpg" alt="Meenmutty Waterfalls" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">10 km</span>
-            </div>
-            <div class="p-6">
-              <h3 class="font-display text-xl font-semibold text-forest-900">Meenmutty Waterfalls</h3>
-              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
-                A scenic 2 km trek from Kallar leads to the Meenmutty Falls and Golden Valley — another
-                2 km takes you to the enchanting Kombaikani Falls.
-              </p>
-            </div>
-          </article>
-
-          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
-            <div class="relative h-48">
-              <img src="assets/images/placeholder-attraction-peppara.jpg" alt="Peppara Wildlife Sanctuary" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">22 km</span>
-            </div>
-            <div class="p-6">
-              <h3 class="font-display text-xl font-semibold text-forest-900">Peppara Dam &amp; Wildlife Sanctuary</h3>
-              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
-                Home to herds of elephants, gaur, sambar and wild boar, with birds like the Malabar Grey
-                Hornbill — a serene afternoon near the dam shore awaits.
-              </p>
-            </div>
-          </article>
-
-          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
-            <div class="relative h-48">
-              <img src="assets/images/placeholder-attraction-bonacaud.jpg" alt="Bonacaud tea estate" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">20 km</span>
-            </div>
-            <div class="p-6">
-              <h3 class="font-display text-xl font-semibold text-forest-900">Bonacaud</h3>
-              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
-                The base of the legendary Agasthyarkoodam peak — starting point of the famed trek
-                (special forest department permission required).
-              </p>
-            </div>
-          </article>
-
-          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
-            <div class="relative h-48">
-              <img src="assets/images/placeholder-attraction-koyikkal.jpg" alt="Koyikkal Palace" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">16 km</span>
-            </div>
-            <div class="p-6">
-              <h3 class="font-display text-xl font-semibold text-forest-900">Koyikkal Palace</h3>
-              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
-                A summer retreat of the Venad royals from the 1600s, now a famous Folklore and
-                Numismatics Museum housing the rare Chandravalayam instrument.
-              </p>
-            </div>
-          </article>
-
-          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
-            <div class="relative h-48">
-              <img src="assets/images/placeholder-attraction-temple.jpg" alt="Sree Padmanabhaswamy Temple" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">35 km</span>
-            </div>
-            <div class="p-6">
-              <h3 class="font-display text-xl font-semibold text-forest-900">Padmanabha Swamy Temple</h3>
-              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
-                Kerala&rsquo;s iconic Lord Vishnu temple in the heart of Thiruvananthapuram — a
-                must-visit for pilgrims and history lovers alike.
-              </p>
-            </div>
-          </article>
-
-          <article class="snap-start shrink-0 w-[85%] sm:w-[340px] bg-white rounded-2xl overflow-hidden shadow-card hover:shadow-soft transition">
-            <div class="relative h-48">
-              <img src="assets/images/placeholder-attraction-kovalam.jpg" alt="Kovalam Beach" loading="lazy" class="w-full h-full object-cover">
-              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full">45 km</span>
-            </div>
-            <div class="p-6">
-              <h3 class="font-display text-xl font-semibold text-forest-900">Kovalam</h3>
-              <p class="mt-2 text-sm text-charcoal/70 leading-relaxed">
-                World-renowned crescent beaches with calm waters ideal for sea bathing — sunsets,
-                Ayurveda and catamaran cruises by the sea.
-              </p>
-            </div>
-          </article>
+          <template x-for="a in attractions" :key="a.src">
+            <article @click="view = a" role="button" tabindex="0" :aria-label="'View details of ' + a.title"
+                     @keydown.enter.prevent="view = a" @keydown.space.prevent="view = a"
+                     class="group snap-start shrink-0 w-[85%] sm:w-[340px] relative h-[440px] rounded-2xl overflow-hidden shadow-card hover:shadow-xl transition-shadow duration-500 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-400">
+              <img :src="a.src" :alt="a.alt" loading="lazy"
+                   class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 group-hover:duration-[1200ms]">
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-900/90 via-forest-900/45 to-forest-900/10"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-900/95 via-forest-900/55 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <span class="absolute top-4 left-4 z-10 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full" x-text="a.km + ' km'"></span>
+              <div class="absolute inset-x-0 bottom-0 z-10 p-6">
+                <h3 class="font-display text-xl font-semibold text-cream transition-colors duration-500 group-hover:text-gold-300" x-text="a.title"></h3>
+                <p class="mt-2 text-sm text-cream/80 leading-relaxed line-clamp-2" x-text="a.desc"></p>
+                <div class="mt-4 flex flex-wrap gap-2 opacity-0 translate-y-3 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 ease-out">
+                  <template x-for="c in a.chips" :key="c">
+                    <span class="text-[11px] font-medium px-2.5 py-1 rounded-full border border-gold-300/50 text-gold-300 bg-forest-900/40" x-text="c"></span>
+                  </template>
+                </div>
+              </div>
+            </article>
+          </template>
         </div>
+      </div>
+
+      <!-- Attraction detail modal -->
+      <div x-show="view" x-cloak x-transition.opacity
+           class="fixed inset-0 z-[70] flex items-center justify-center p-4"
+           role="dialog" aria-modal="true" aria-label="Attraction details"
+           @keydown.escape.window="view = null"
+           x-effect="document.body.style.overflow = view ? 'hidden' : ''">
+        <div class="absolute inset-0 bg-forest-900/90" @click="view = null"></div>
+
+        <template x-if="view">
+          <div x-transition.scale.origin.center
+               class="relative z-10 bg-cream rounded-3xl overflow-hidden shadow-card max-w-4xl w-full max-h-[90vh] overflow-y-auto grid md:grid-cols-2">
+            <div class="relative h-64 md:h-auto">
+              <img :src="view.src" :alt="view.alt" class="absolute inset-0 w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-cream/95 text-forest-900 text-xs font-bold px-3 py-1.5 rounded-full" x-text="view.km + ' km'"></span>
+            </div>
+
+            <div class="p-6 sm:p-8">
+              <button type="button" aria-label="Close details" @click="view = null"
+                      class="absolute top-4 right-4 z-10 p-2.5 rounded-full bg-forest-100 text-forest-800 hover:bg-forest-200 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+
+              <h3 class="font-display text-2xl sm:text-3xl font-semibold text-forest-900 pr-10" x-text="view.title"></h3>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <template x-for="c in view.chips" :key="c">
+                  <span class="text-[11px] font-medium px-2.5 py-1 rounded-full border border-forest-200 text-forest-700" x-text="c"></span>
+                </template>
+              </div>
+
+              <p class="mt-4 text-sm text-charcoal/75 leading-relaxed" x-text="view.long"></p>
+
+              <div class="mt-6 grid grid-cols-2 gap-3">
+                <template x-for="f in view.facts" :key="f.label">
+                  <div class="bg-white rounded-xl p-4 shadow-card">
+                    <p class="text-[11px] uppercase tracking-wider text-gold-600 font-semibold" x-text="f.label"></p>
+                    <p class="mt-1 text-sm font-medium text-forest-900 leading-snug" x-text="f.value"></p>
+                  </div>
+                </template>
+              </div>
+
+              <!-- Get Directions / Plan a Visit CTAs — commented out for now, keep for later use
+              <div class="mt-7 flex flex-col sm:flex-row gap-3">
+                <a :href="view.maps" target="_blank" rel="noopener"
+                   class="inline-flex items-center justify-center gap-2 bg-forest-800 text-cream px-6 py-3 rounded-full text-sm font-semibold hover:bg-forest-700 transition">
+                  Get Directions
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a :href="view.wa" target="_blank" rel="noopener"
+                   class="inline-flex items-center justify-center gap-2 bg-gold-500 text-forest-900 px-6 py-3 rounded-full text-sm font-semibold hover:bg-gold-400 transition">
+                  Plan a Visit
+                </a>
+              </div>
+              -->
+            </div>
+          </div>
+        </template>
       </div>
     </section>
 
@@ -1262,10 +1422,11 @@
 
         <!-- Map -->
         <div class="reveal mt-12 rounded-2xl overflow-hidden shadow-soft border border-forest-100">
-          <iframe title="Hotel Rohini International on Google Maps — Vithura, Thiruvananthapuram"
+          <!-- <iframe title="Hotel Rohini International on Google Maps — Vithura, Thiruvananthapuram"
                   src="https://www.google.com/maps?q=Vithura,+Thiruvananthapuram,+Kerala&output=embed"
                   class="w-full h-[380px]" style="border:0" loading="lazy" allowfullscreen
-                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  referrerpolicy="no-referrer-when-downgrade"></iframe> -->
+          <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d63107.56409586871!2d77.085006!3d8.670354!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b05c96dfc627f15%3A0x714576bd19e28f07!2sHotel%20Rohini%20International!5e0!3m2!1sen!2sus!4v1789971820006!5m2!1sen!2sus" class="w-full h-[380px]" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
       </div>
     </section>
