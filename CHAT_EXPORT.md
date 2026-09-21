@@ -149,6 +149,43 @@ All sections built in `index.html` in order:
 
 ## 5. Where we left off
 
+- **Session update (21 Sep 2026):** UI refinement session (Phase 4.5, before
+  Phase 5 QA). Changes applied to `hotel-rohini-redesign/`:
+  1. **Hero** — static image replaced with a 6-slide crossfade slideshow
+     (Alpine `x-data` on the hero `<section>`; 5s auto-advance, prev/next
+     arrows, dot indicators, timer resets on manual nav; slide 1 is static
+     HTML so there is no flash before Alpine loads).
+  2. **Navbar** — text wordmark replaced with logo image
+     `assets/images/rohini_logo_small_trans.png` (h-12/14, links `#home`);
+     green round WhatsApp icon button added beside "Book Now"
+     (`wa.me/917790008000`, shows on mobile too).
+  3. **Attractions** — section refactored into one Alpine data array
+     (`x-data` on `#attractions`, 8 places, verified distances from audit)
+     driving both cards and modal. Cards are photo-overlay style with a
+     clean transform/opacity-only hover (image zoom, gradient deepen, title
+     → gold, 2 detail chips fade/slide in). Cards are clickable
+     (`role="button"`, Enter/Space) and open a **split detail modal**
+     (photo left / info right, quick-facts grid: Distance, Type, Highlights,
+     Best for; ESC/backdrop/X close; body scroll lock; `aria-modal`).
+     The "Get Directions" + "Plan a Visit" CTAs are **commented out** in the
+     modal for now (kept for later use; `view.maps` / `view.wa` fields remain
+     in the data array).
+  4. **JS/CSS** — `main.js` carousel `step()` selector changed to
+     `:scope > article, :scope > div` (Alpine-rendered cards); `main.css`
+     gained `prefers-reduced-motion` support.
+  5. **Map** — contact section iframe swapped to a real "Hotel Rohini
+     International" embed (old query embed commented out; this change was
+     already present uncommitted at session start).
+  6. **README** — hero slideshow placeholder rows updated.
+  - Important: mid-session the attractions changes were found reverted
+    (mixed file state, incl. an `h-[40px]` typo on the first card) — user
+    confirmed and all changes were re-applied and verified (HTML parse + JS
+    syntax checks pass; 16 checks green).
+  - `todo.md` has a new "Session Log — 21 Sep 2026" section listing all of
+    the above.
+- **Next step the user will decide:** continue with remaining UI tweaks or
+  start Phase 5 (responsive testing, a11y, perf, SEO, Casa-In cross-check).
+  Everything today is still uncommitted — offer to commit before Phase 5.
 - **Session update (17 Sep 2026):** Phase 4 started. `todo.md` synced (the
   three Phase 4 items completed earlier as Phase 1–3 side-effects are now
   marked `[x]`; two new items added: content audit + drop in real client
@@ -255,8 +292,10 @@ doctor on call, wheelchair, differently-abled room).
 2. Tell the new AI session:
    - "Read AGENTS.md, this chat-export file, PROJECT_PLAN.md, and todo.md.
      Continue the Hotel Rohini website project where we left off."
-   - Mention: Phase 1–3 are complete; ask for an action plan for Phase 5
-     (or whatever phase remains) before starting.
+   - Mention: Phases 1–4 complete (21 Sep session added hero slideshow,
+     logo + WhatsApp nav, data-driven attractions with detail modal — see
+     Section 5); ask for an action plan for Phase 5 (or whatever remains)
+     before starting.
 3. Workflow rules to repeat: action plan first, wait for user's go, update
    todo.md as items complete.
 4. Preview locally: `python3 -m http.server 8000` inside
@@ -269,14 +308,18 @@ rohini_website_revamp/
   AGENTS.md
   OPENCODE_PROMPT.md
   PROJECT_PLAN.md
-  todo.md
-  CHAT_EXPORT.md                      ← this file
+  todo.md                               ← has "Session Log — 21 Sep 2026" section
+  CHAT_EXPORT.md                        ← this file
   hotel-rohini-redesign/
-    index.html                        (~1170 lines, all 14 sections)
+    index.html                          (~1570 lines; hero slideshow, logo +
+                                         WhatsApp in nav, data-driven
+                                         attractions + detail modal, real map
+                                         embed)
     README.md
-    assets/css/main.css
-    assets/js/main.js
-    assets/images/                    (40 placeholder jpgs)
+    assets/css/main.css                 (+ prefers-reduced-motion)
+    assets/js/main.js                   (+ :scope article/div step fix)
+    assets/images/                      (40 placeholder jpgs + logo)
+      rohini_logo_small_trans.png       ← real logo (navbar)
       placeholder-hero.jpg
       placeholder-about-1.jpg / -2.jpg
       placeholder-stay.jpg / cuisine.jpg / nature.jpg
