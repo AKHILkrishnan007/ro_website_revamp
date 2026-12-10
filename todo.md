@@ -49,6 +49,14 @@
 - [ ] SEO meta + Open Graph tags verified
 - [ ] Cross-check: no Casa In Suites branding/text/images anywhere
 
+## Session Log — 12 Oct 2026: Booking flow (applied, pre-Phase 5)
+- [x] Studied old site booking: `/wp/booking/` CF7 form (name, phone, email, guests, check-in/out, room type, preferences) that emails the hotel; no real-time engine.
+- [x] New `booking.html` page created, matching index design system (same head/nav/footer, hero banner, form card, sidebar).
+- [x] Booking form fields mirror old site + our 6 real room types (Double/Standard/Mini Suite/Suite/Royal Suite/Differently Abled); `?room=X` preselect; date min validation; Formspree AJAX submit with in-page success/error banners (`YOUR_BOOKING_FORM_ID` placeholder).
+- [x] index.html: nav (desktop+mobile), hero and all 6 room-card "Book Now" buttons now link to `booking.html` (room cards preselect via `?room=...`); "Enquire" buttons remain WhatsApp.
+- [x] FAQ "How do I book a room?" answer updated; footer Quick Links gained "Booking".
+- [x] README updated (booking.html + Formspree placeholder note + "Forms & mailer — how to modify" guide: Formspree ID swap vs. custom backend — action URLs, fetch contract, CORS, field names, security, hosting).
+
 ## Session Log — 21 Sep 2026: UI refinements & fixes (applied)
 - [x] Hero: static image → 6-slide auto-playing crossfade slideshow (5s interval, prev/next arrows, dot indicators; timer resets on manual navigation; slide 1 static for no-flash pre-Alpine)
 - [x] Navbar: replaced text wordmark with logo image `assets/images/rohini_logo_small_trans.png`

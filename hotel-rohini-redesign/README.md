@@ -23,6 +23,7 @@ Or simply double-click `index.html` (CDN assets need internet access).
 ```
 hotel-rohini-redesign/
   index.html            — single page, all sections
+  booking.html          — booking enquiry page (form → Formspree)
   assets/css/main.css   — small custom styles (reveal animations etc.)
   assets/js/main.js     — scroll reveal + misc interactions
   assets/images/        — all images (placeholders until real photos arrive)
@@ -68,6 +69,9 @@ with real photography of the same dimensions.
 - Stat strip numbers — verify "18+ Years" / check-in-out times with the hotel.
 - Contact form — currently posts to a Formspree placeholder (`YOUR_FORM_ID`);
   replace with the real endpoint or keep the WhatsApp fallback.
+- Booking form on `booking.html` — posts to a Formspree placeholder
+  (`YOUR_BOOKING_FORM_ID`); replace with the real endpoint before launch so
+  booking enquiries are emailed to the hotel.
 
 ### Contacts (already real)
 - Phone: +91-472-2857336, +91-472-2857338, +91-7790008000, +91-7034357336
@@ -75,3 +79,39 @@ with real photography of the same dimensions.
 - Address: Kalungu Jn, Ponmudi Road, Vithura, Thiruvananthapuram,
   Kerala - 695551, India
 - WhatsApp: https://wa.me/917790008000
+
+## Forms & mailer — how to modify
+
+There are two forms, and they submit differently:
+
+| Form | File & location | How it submits |
+|---|---|---|
+| Booking enquiry | `booking.html` (Alpine `bookingForm()` script at the bottom; `<form>` in the booking section) | AJAX via `fetch()` to Formspree, in-page success/error banners |
+| Contact form | `index.html` (`#contact` section) | Plain browser POST to Formspree (full page redirect) |
+
+### Option A — keep Formspree (recommended, no code changes)
+1. Create a form at https://formspree.io (two forms, or reuse one).
+2. Copy the form ID (e.g. `abcd1234`) and replace the placeholders:
+   - `booking.html`: `action="https://formspree.io/f/YOUR_BOOKING_FORM_ID"`
+   - `index.html`: `action="https://formspree.io/f/YOUR_FORM_ID"`
+3. In the Formspree dashboard, verify the destination email (`rohinivithura@gmail.com`).
+
+### Option B — point the forms at your own mailer/backend
+1. Change the `action="..."` URL on both forms to your endpoint.
+2. `booking.html` sends `POST` + `FormData` + header `Accept: application/json` and
+   treats any 2xx response as success (`res.ok` in `bookingForm().submit()`).
+   Your endpoint must therefore:
+   - accept multipart/form-data (or change the fetch to send JSON instead),
+   - return a non-2xx status on failure (otherwise the success banner lies),
+   - send CORS headers (`Access-Control-Allow-Origin`) if it is on a different
+     domain than the site.
+3. Field names sent to the mailer are the `name` attributes on the inputs:
+   `name`, `phone`, `email`, `guests`, `check-in`, `check-out`, `room-type`,
+   `preferences` (booking) and `name`, `email`, `phone`, `message` (contact).
+   Keep these stable or update your mailer template to match.
+4. Security: keep all SMTP keys/server secrets in the backend only — never in
+   these static files. Validate/sanitize inputs server-side (HTML `required`
+   attributes are client-side only). Consider adding spam protection (e.g.
+   reCAPTCHA/honeypot) since the forms currently have none.
+5. Hosting: the site is static, so a custom mailer needs somewhere to run
+   (PHP on the same host, a serverless function, etc.).
