@@ -23,7 +23,7 @@ Or simply double-click `index.html` (CDN assets need internet access).
 ```
 hotel-rohini-redesign/
   index.html            — single page, all sections
-  booking.html          — booking enquiry page (form → Formspree)
+  booking.html          — booking enquiry page (form → PHP mailer)
   assets/css/main.css   — small custom styles (reveal animations etc.)
   assets/js/main.js     — scroll reveal + misc interactions
   assets/images/        — all images (placeholders until real photos arrive)
@@ -67,11 +67,11 @@ with real photography of the same dimensions.
   from the old site; a note under the carousel says so. Replace with current
   rates once confirmed by the hotel.
 - Stat strip numbers — verify "18+ Years" / check-in-out times with the hotel.
-- Contact form — currently posts to a Formspree placeholder (`YOUR_FORM_ID`);
-  replace with the real endpoint or keep the WhatsApp fallback.
-- Booking form on `booking.html` — posts to a Formspree placeholder
-  (`YOUR_BOOKING_FORM_ID`); replace with the real endpoint before launch so
-  booking enquiries are emailed to the hotel.
+- Contact form — posts to `mail/contact.php` (Google SMTP via PHPMailer);
+  emails will only send once the Gmail app password is set in
+  `mail/config.php` (currently a placeholder).
+- Booking form on `booking.html` — posts to `mail/booking.php` (same mailer);
+  also requires the app password from `mail/config.php` before it can deliver.
 
 ### Contacts (already real)
 - Phone: +91-472-2857336, +91-472-2857338, +91-7790008000, +91-7034357336
@@ -82,36 +82,70 @@ with real photography of the same dimensions.
 
 ## Forms & mailer — how to modify
 
-There are two forms, and they submit differently:
+Both forms submit via AJAX to small PHP endpoints in the `mail/` folder, which
+send plain-text email through Google SMTP (PHPMailer) to
+`rohinivithura@gmail.com` and show in-page success/error banners.
 
-| Form | File & location | How it submits |
+| Form | File & location | Endpoint |
 |---|---|---|
-| Booking enquiry | `booking.html` (Alpine `bookingForm()` script at the bottom; `<form>` in the booking section) | AJAX via `fetch()` to Formspree, in-page success/error banners |
-| Contact form | `index.html` (`#contact` section) | Plain browser POST to Formspree (full page redirect) |
+| Booking enquiry | `booking.html` (Alpine `bookingForm()` script at the bottom; `<form>` in the booking section) | `mail/booking.php` |
+| Contact form | `index.html` (`#contact` section, Alpine `contactForm()` script at the bottom) | `mail/contact.php` |
 
-### Option A — keep Formspree (recommended, no code changes)
-1. Create a form at https://formspree.io (two forms, or reuse one).
-2. Copy the form ID (e.g. `abcd1234`) and replace the placeholders:
-   - `booking.html`: `action="https://formspree.io/f/YOUR_BOOKING_FORM_ID"`
-   - `index.html`: `action="https://formspree.io/f/YOUR_FORM_ID"`
-3. In the Formspree dashboard, verify the destination email (`rohinivithura@gmail.com`).
+### Setup (required once, before launch)
 
-### Option B — point the forms at your own mailer/backend
-1. Change the `action="..."` URL on both forms to your endpoint.
-2. `booking.html` sends `POST` + `FormData` + header `Accept: application/json` and
-   treats any 2xx response as success (`res.ok` in `bookingForm().submit()`).
-   Your endpoint must therefore:
-   - accept multipart/form-data (or change the fetch to send JSON instead),
-   - return a non-2xx status on failure (otherwise the success banner lies),
-   - send CORS headers (`Access-Control-Allow-Origin`) if it is on a different
-     domain than the site.
-3. Field names sent to the mailer are the `name` attributes on the inputs:
-   `name`, `phone`, `email`, `guests`, `check-in`, `check-out`, `room-type`,
-   `preferences` (booking) and `name`, `email`, `phone`, `message` (contact).
-   Keep these stable or update your mailer template to match.
-4. Security: keep all SMTP keys/server secrets in the backend only — never in
-   these static files. Validate/sanitize inputs server-side (HTML `required`
-   attributes are client-side only). Consider adding spam protection (e.g.
-   reCAPTCHA/honeypot) since the forms currently have none.
-5. Hosting: the site is static, so a custom mailer needs somewhere to run
-   (PHP on the same host, a serverless function, etc.).
+1. **Hosting** — the site must run on a PHP-capable host (any cPanel/shared
+   hosting works). The `mail/` folder is uploaded alongside the HTML files.
+   The endpoints must live on the same domain as the pages.
+2. **Gmail app password** — Google blocks normal passwords for SMTP:
+   1. Enable 2-Step Verification on `rohinivithura@gmail.com`
+      (Google Account → Security → 2-Step Verification).
+   2. Create an App Password: Google Account → Security → 2-Step
+      Verification → App passwords.
+   3. Paste the 16-character password into `mail/config.php`, replacing
+      `YOUR_GMAIL_APP_PASSWORD`. Until then, forms will show the error
+      banner because SMTP login will fail.
+3. **Verify** the destination address in `mail/config.php` (default:
+   `rohinivithura@gmail.com`).
+
+### Files
+
+| File | Purpose |
+|---|---|
+| `mail/config.php` | SMTP credentials + From/To addresses (contains the secret — never expose it publicly) |
+| `mail/config.example.php` | Template copy of the config |
+| `mail/lib/` | PHPMailer 6.x (vendored — no composer needed) |
+| `mail/send.php` | Shared helper: sanitizes input, sends via Gmail SMTP, returns JSON |
+| `mail/contact.php` | Contact form endpoint |
+| `mail/booking.php` | Booking form endpoint |
+
+### Contract for the AJAX forms
+
+- Both forms `POST` `FormData` with header `Accept: application/json` and
+  treat any 2xx response as success. The endpoints return
+  `{"ok": true, "code": "sent"}` on success, a 422 on validation failure,
+  a 429 when the per-IP rate limit is exceeded, and a 500 on SMTP failure
+  (shows the error banner).
+- Field names sent to the mailer are the `name` attributes on the inputs:
+  `name`, `phone`, `email`, `guests`, `check-in`, `check-out`, `room-type`,
+  `preferences` (booking) and `name`, `email`, `phone`, `message` (contact).
+  Keep these stable or update the matching endpoint to match.
+- Validation happens in two layers. In the browser, the Alpine components
+  (`contactForm()` in `index.html`, `bookingForm()` in `booking.html`) show
+  field-level error messages (e.g. "Please enter a valid email address.") and
+  block the request until fixed. Server-side, the endpoints re-validate
+  everything and sanitize: inputs are trimmed, newline-stripped,
+  length-capped and URLs are stripped from message text.
+- Spam protection (all in `mail/send.php`): a hidden honeypot field
+  (`website`), a time trap (submissions made <3s after page load are
+  silently dropped), and a per-IP rate limit of 5 emails/hour (429 after
+  that; data stored in `mail/.rate/`). Email bodies are plain text and
+  `Reply-To` is set to the visitor's address.
+- SMTP credentials live only in `mail/config.php` on the server.
+
+### Deliverability
+
+Emails are sent from `rohinivithura@gmail.com` via Google's own SMTP to the
+destination in `mail/config.php`. When the destination is the same Gmail
+account (the default), submissions effectively never land in spam. If you
+later point `to_email` at a custom-domain address, add SPF/DKIM/DMARC records
+for that domain (DNS-level, not code) to keep deliverability high.

@@ -1380,19 +1380,59 @@
           </div>
 
           <!-- Form -->
-          <div class="reveal lg:col-span-3">
-            <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST"
+          <div class="reveal lg:col-span-3" x-data="contactForm()">
+            <!-- Success banner -->
+            <div x-show="status === 'success'" x-cloak
+                 x-transition.opacity
+                 class="mb-6 bg-forest-50 border border-forest-200 rounded-2xl p-6 flex items-start gap-4" role="status">
+              <div class="w-11 h-11 rounded-full bg-forest-700 text-cream flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <h3 class="font-display text-xl font-semibold text-forest-900">Message sent!</h3>
+                <p class="mt-1 text-sm text-charcoal/70 leading-relaxed">
+                  Thank you for reaching out to Hotel Rohini International. We will
+                  get back to you shortly.
+                </p>
+                <button type="button" @click="status = 'idle'"
+                        class="mt-3 text-sm font-semibold text-forest-700 underline hover:text-forest-800 transition">
+                  Send another message
+                </button>
+              </div>
+            </div>
+
+            <!-- Error banner -->
+            <div x-show="status === 'error'" x-cloak
+                 x-transition.opacity
+                 class="mb-6 bg-red-50 border border-red-200 rounded-2xl p-6 flex items-start gap-4" role="alert">
+              <div class="w-11 h-11 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </div>
+              <div>
+                <h3 class="font-display text-xl font-semibold text-charcoal">Something went wrong</h3>
+                <p class="mt-1 text-sm text-charcoal/70 leading-relaxed">
+                  Your message couldn't be sent. Please try again, or reach us directly on
+                  <a href="https://wa.me/917790008000" target="_blank" rel="noopener" class="text-forest-700 underline">WhatsApp</a>
+                  or call <a href="tel:+917790008000" class="text-forest-700 underline">+91-7790008000</a>.
+                </p>
+              </div>
+            </div>
+
+            <form id="contact-form" x-ref="form" action="mail/contact.php" method="POST" novalidate
+                  @submit.prevent="submit"
                   class="bg-white rounded-2xl p-7 sm:p-9 shadow-card space-y-5">
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label for="cf-name" class="block text-sm font-semibold text-forest-900 mb-1.5">Full Name *</label>
-                  <input id="cf-name" name="name" type="text" required placeholder="Your name"
+                  <input id="cf-name" name="name" type="text" required placeholder="Your name" @input="errors.name = ''"
                          class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                  <p x-show="errors.name" x-text="errors.name" x-cloak class="mt-1.5 text-xs font-medium text-red-600"></p>
                 </div>
                 <div>
                   <label for="cf-email" class="block text-sm font-semibold text-forest-900 mb-1.5">Email *</label>
-                  <input id="cf-email" name="email" type="email" required placeholder="you@example.com"
+                  <input id="cf-email" name="email" type="email" required placeholder="you@example.com" @input="errors.email = ''"
                          class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                  <p x-show="errors.email" x-text="errors.email" x-cloak class="mt-1.5 text-xs font-medium text-red-600"></p>
                 </div>
               </div>
               <div>
@@ -1402,13 +1442,21 @@
               </div>
               <div>
                 <label for="cf-message" class="block text-sm font-semibold text-forest-900 mb-1.5">Message *</label>
-                <textarea id="cf-message" name="message" rows="5" required placeholder="Tell us about your stay, dates, number of guests..."
+                <textarea id="cf-message" name="message" rows="5" required placeholder="Tell us about your stay, dates, number of guests..." @input="errors.message = ''"
                           class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition resize-none"></textarea>
+                <p x-show="errors.message" x-text="errors.message" x-cloak class="mt-1.5 text-xs font-medium text-red-600"></p>
+              </div>
+              <div class="hidden" aria-hidden="true">
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+                <input type="hidden" name="form_ts" value="">
               </div>
               <div class="flex flex-col sm:flex-row items-center gap-4 pt-1">
-                <button type="submit"
-                        class="w-full sm:w-auto bg-forest-800 text-cream px-9 py-3.5 rounded-full font-semibold text-sm hover:bg-forest-700 transition shadow-soft">
-                  Send Message
+                <button type="submit" :disabled="status === 'sending'"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-forest-800 text-cream px-9 py-3.5 rounded-full font-semibold text-sm hover:bg-forest-700 transition shadow-soft disabled:opacity-60 disabled:cursor-not-allowed">
+                  <span x-show="status === 'sending'" x-cloak>
+                    <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"/></svg>
+                  </span>
+                  <span x-text="status === 'sending' ? 'Sending…' : 'Send Message'"></span>
                 </button>
                 <p class="text-xs text-charcoal/50">Or reach us directly at <a href="tel:+917790008000" class="underline hover:text-forest-700">+91-7790008000</a></p>
               </div>
@@ -1499,6 +1547,63 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    function contactForm() {
+      return {
+        status: 'idle',
+        errors: {},
+        init() {
+          const form = document.getElementById('contact-form');
+          const ts = form ? form.querySelector('[name="form_ts"]') : null;
+          if (ts) ts.value = Date.now();
+        },
+        validate() {
+          this.errors = {};
+          const f = this.$refs.form;
+          const name = f.querySelector('[name="name"]').value.trim();
+          const email = f.querySelector('[name="email"]').value.trim();
+          const message = f.querySelector('[name="message"]').value.trim();
+
+          if (!name) this.errors.name = 'Please enter your name.';
+          if (!email) {
+            this.errors.email = 'Please enter your email address.';
+          } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            this.errors.email = 'Please enter a valid email address.';
+          }
+          if (message.length < 10) {
+            this.errors.message = 'Please enter a message of at least 10 characters.';
+          }
+
+          const first = Object.keys(this.errors)[0];
+          if (first) {
+            const el = document.getElementById('cf-' + first);
+            if (el) el.focus();
+          }
+          return !first;
+        },
+        async submit() {
+          if (!this.validate()) return;
+          this.status = 'sending';
+          try {
+            const res = await fetch(this.$refs.form.action, {
+              method: 'POST',
+              body: new FormData(this.$refs.form),
+              headers: { Accept: 'application/json' }
+            });
+            if (res.ok) {
+              this.status = 'success';
+              this.$refs.form.reset();
+            } else {
+              this.status = 'error';
+            }
+          } catch (err) {
+            this.status = 'error';
+          }
+        }
+      }
+    }
+  </script>
 
   <script src="assets/js/main.js"></script>
 </body>

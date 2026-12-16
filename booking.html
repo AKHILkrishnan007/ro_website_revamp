@@ -205,42 +205,48 @@
               </div>
             </div>
 
-            <form x-ref="form" action="https://formspree.io/f/YOUR_BOOKING_FORM_ID" method="POST"
+            <form id="booking-form" x-ref="form" action="mail/booking.php" method="POST" novalidate
                   @submit.prevent="submit"
                   class="bg-white rounded-2xl p-7 sm:p-9 shadow-card space-y-5">
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label for="bk-name" class="block text-sm font-semibold text-forest-900 mb-1.5">Full Name *</label>
-                  <input id="bk-name" name="name" type="text" required placeholder="Your name"
+                  <input id="bk-name" name="name" type="text" required placeholder="Your name" @input="errors.name = ''"
                          class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                  <p x-show="errors.name" x-text="errors.name" x-cloak class="mt-1.5 text-xs font-medium text-red-600"></p>
                 </div>
                 <div>
                   <label for="bk-phone" class="block text-sm font-semibold text-forest-900 mb-1.5">Phone Number *</label>
-                  <input id="bk-phone" name="phone" type="tel" required placeholder="+91 XXXXX XXXXX"
+                  <input id="bk-phone" name="phone" type="tel" required placeholder="+91 XXXXX XXXXX" @input="errors.phone = ''"
                          class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                  <p x-show="errors.phone" x-text="errors.phone" x-cloak class="mt-1.5 text-xs font-medium text-red-600"></p>
                 </div>
               </div>
               <div>
                 <label for="bk-email" class="block text-sm font-semibold text-forest-900 mb-1.5">Email</label>
-                <input id="bk-email" name="email" type="email" placeholder="you@example.com"
+                <input id="bk-email" name="email" type="email" placeholder="you@example.com" @input="errors.email = ''"
                        class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                <p x-show="errors.email" x-text="errors.email" x-cloak class="mt-1.5 text-xs font-medium text-red-600"></p>
               </div>
               <div class="grid sm:grid-cols-3 gap-5">
                 <div>
                   <label for="bk-guests" class="block text-sm font-semibold text-forest-900 mb-1.5">Guests *</label>
-                  <input id="bk-guests" name="guests" type="number" min="1" max="20" required placeholder="2"
+                  <input id="bk-guests" name="guests" type="number" min="1" max="20" required placeholder="2" @input="errors.guests = ''"
                          class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                  <p x-show="errors.guests" x-text="errors.guests" x-cloak class="mt-1.5 text-xs font-medium text-red-600"></p>
                 </div>
                 <div>
                   <label for="bk-checkin" class="block text-sm font-semibold text-forest-900 mb-1.5">Check-in *</label>
-                  <input id="bk-checkin" name="check-in" type="date" required :min="today" x-model="checkIn"
+                  <input id="bk-checkin" name="check-in" type="date" required :min="today" x-model="checkIn" @change="errors.checkIn = ''"
                          class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                  <p x-show="errors.checkIn" x-text="errors.checkIn" x-cloak class="mt-1.5 text-xs font-medium text-red-600"></p>
                 </div>
                 <div>
                   <label for="bk-checkout" class="block text-sm font-semibold text-forest-900 mb-1.5">Check-out *</label>
                   <input id="bk-checkout" name="check-out" type="date" required :min="checkOutMin" x-model="checkOut"
-                         @change="if (checkOut && checkIn && checkOut <= checkIn) checkOut = ''"
+                         @change="if (checkOut && checkIn && checkOut <= checkIn) checkOut = ''; errors.checkOut = ''"
                          class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                  <p x-show="errors.checkOut" x-text="errors.checkOut" x-cloak class="mt-1.5 text-xs font-medium text-red-600"></p>
                 </div>
               </div>
               <div>
@@ -260,6 +266,10 @@
                 <label for="bk-prefs" class="block text-sm font-semibold text-forest-900 mb-1.5">Preferences</label>
                 <textarea id="bk-prefs" name="preferences" rows="4" placeholder="Any special requests — early check-in, extra beds, dietary needs..."
                           class="w-full rounded-xl border border-forest-200 bg-cream/50 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent transition resize-none"></textarea>
+              </div>
+              <div class="hidden" aria-hidden="true">
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+                <input type="hidden" name="form_ts" value="">
               </div>
               <div class="flex flex-col sm:flex-row items-center gap-4 pt-1">
                 <button type="submit" :disabled="status === 'sending'"
@@ -418,10 +428,58 @@
         checkIn: '',
         checkOut: '',
         status: 'idle',
+        errors: {},
         get checkOutMin() {
           return this.checkIn || this.today;
         },
+        init() {
+          const form = document.getElementById('booking-form');
+          const ts = form ? form.querySelector('[name="form_ts"]') : null;
+          if (ts) ts.value = Date.now();
+        },
+        validate() {
+          this.errors = {};
+          const f = this.$refs.form;
+          const name = f.querySelector('[name="name"]').value.trim();
+          const phone = f.querySelector('[name="phone"]').value.trim();
+          const email = f.querySelector('[name="email"]').value.trim();
+          const guests = parseInt(f.querySelector('[name="guests"]').value, 10);
+          const ci = this.checkIn;
+          const co = this.checkOut;
+
+          if (!name) this.errors.name = 'Please enter your name.';
+          if (!phone) {
+            this.errors.phone = 'Please enter your phone number.';
+          } else if (!/^\+?[\d\s\-()]{6,15}$/.test(phone)) {
+            this.errors.phone = 'Please enter a valid phone number.';
+          }
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            this.errors.email = 'Please enter a valid email address.';
+          }
+          if (!guests || guests < 1 || guests > 20) {
+            this.errors.guests = 'Please enter between 1 and 20 guests.';
+          }
+          if (!ci) {
+            this.errors.checkIn = 'Please choose a check-in date.';
+          } else if (ci < this.today) {
+            this.errors.checkIn = 'Check-in must be today or later.';
+          }
+          if (!co) {
+            this.errors.checkOut = 'Please choose a check-out date.';
+          } else if (ci && co <= ci) {
+            this.errors.checkOut = 'Check-out must be after check-in.';
+          }
+
+          const order = ['name', 'phone', 'email', 'guests', 'checkIn', 'checkOut'];
+          const first = order.find((k) => this.errors[k]);
+          if (first) {
+            const el = document.getElementById('bk-' + first.toLowerCase());
+            if (el) el.focus();
+          }
+          return !first;
+        },
         async submit() {
+          if (!this.validate()) return;
           this.status = 'sending';
           try {
             const res = await fetch(this.$refs.form.action, {
