@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Rohini International — Digital Signage</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1E3325">
+
+  <!-- Avoid white flash / FOUC before CDN styles + Alpine boot -->
+  <style>
+    html, body { background-color: #1E3325; }
+    [x-cloak] { display: none !important; }
+  </style>
+
+  <!-- First frame image starts downloading immediately -->
+  <link rel="preload" as="image" href="assets/images/placeholder-hero.jpg" fetchpriority="high">
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) + design tokens (same as index.html) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6EF',
+            creamdark: '#F1EAD9',
+            forest: {
+              50:  '#EFF5EF',
+              100: '#DCE9DC',
+              200: '#BCD3BD',
+              300: '#94B697',
+              400: '#6A9470',
+              500: '#4A7854',
+              600: '#375E41',
+              700: '#2C4C35',
+              800: '#243D2C',
+              900: '#1E3325'
+            },
+            gold: {
+              300: '#E4C98F',
+              400: '#D9B76E',
+              500: '#C9A24C',
+              600: '#B08A38'
+            },
+            charcoal: '#2B2926'
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            body: ['Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 40px -12px rgba(27, 39, 31, 0.18)',
+            card: '0 6px 24px -8px rgba(27, 39, 31, 0.12)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Alpine.js for interactivity -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+
+  <style>
+    html, body { height: 100%; }
+
+    @keyframes sgn-marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: sgn-marquee 80s linear infinite;
+    }
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      padding-right: 2.25rem;
+    }
+
+    @keyframes sgn-kenburns {
+      from { transform: scale(1.02); }
+      to   { transform: scale(1.14); }
+    }
+    .kenburns {
+      animation: sgn-kenburns 22s linear both;
+    }
+  </style>
+</head>
+
+<body class="bg-forest-900 text-cream font-body antialiased overflow-hidden select-none">
+
+  <div x-data="signage()" x-init="init()" x-cloak
+       @keydown.window.arrow-right="next()"
+       @keydown.window.arrow-left="prev()"
+       class="relative h-screen w-screen flex flex-col overflow-hidden bg-forest-900">
+
+    <!-- ======================= FULL-BLEED BACKGROUND LAYER ======================= -->
+    <div class="absolute inset-0" aria-hidden="true">
+      <template x-for="(f, i) in frames" :key="'bg-' + f.bg + '-' + i">
+        <div class="absolute inset-0 overflow-hidden transition-opacity duration-[1500ms] ease-in-out"
+             :class="active === i ? 'opacity-100' : 'opacity-0'">
+          <img :src="mounted[i] ? f.bg : null" alt="" decoding="async"
+               class="absolute inset-0 w-full h-full object-cover"
+               :class="active === i ? 'kenburns' : ''">
+          <div class="absolute inset-0 bg-forest-900/70 transition-opacity duration-1000"
+               :class="active === i && f.dim ? 'opacity-100' : 'opacity-0'"></div>
+        </div>
+      </template>
+      <div class="absolute inset-0 bg-gradient-to-b from-forest-900/80 via-forest-900/50 to-forest-900/85"></div>
+    </div>
+
+    <!-- ======================= TOP BRAND BAR ======================= -->
+    <header class="relative z-20 shrink-0 flex items-center justify-between gap-6 px-6 lg:px-10 py-3 lg:py-4 bg-cream/95 backdrop-blur border-b border-forest-100">
+      <div class="flex items-center gap-4 lg:gap-5 min-w-0">
+        <img src="assets/images/rohini_logo_small_trans.png" alt="Hotel Rohini International logo"
+             class="h-11 lg:h-16 w-auto shrink-0">
+        <div class="min-w-0">
+          <p class="font-display text-xl lg:text-3xl font-semibold text-forest-900 leading-none truncate">Hotel Rohini International</p>
+          <p class="mt-1.5 text-[9px] lg:text-[11px] tracking-[0.32em] uppercase text-gold-600 whitespace-nowrap">Redefining Luxury · Vithura · Ponmudi Hills</p>
+        </div>
+      </div>
+      <div class="hidden lg:flex items-center gap-8 text-[11px] lg:text-sm text-charcoal/65 whitespace-nowrap">
+        <p class="flex items-center gap-2.5"><span class="text-gold-500 text-[10px]">◆</span><span class="font-medium text-charcoal/80">0472 285 7336</span></p>
+        <p class="flex items-center gap-2.5"><span class="text-gold-500 text-[10px]">◆</span>hospitality@hotelrohini.com</p>
+        <p class="flex items-center gap-2.5"><span class="text-gold-500 text-[10px]">◆</span>www.hotelrohini.com</p>
+      </div>
+      <div class="flex items-center gap-4 lg:gap-6 shrink-0">
+        <div class="hidden sm:block h-9 w-px bg-forest-100"></div>
+        <div class="text-right">
+          <p class="font-display text-xl lg:text-3xl font-semibold text-forest-900 leading-none tabular-nums" x-text="headerTime"></p>
+          <p class="mt-1 text-[9px] lg:text-[11px] tracking-[0.2em] uppercase text-charcoal/50 whitespace-nowrap" x-text="headerDate"></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================= STAGE ======================= -->
+    <main class="relative flex-1 min-h-0 overflow-hidden">
+
+      <!-- Frame 0 — Welcome -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 0 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex flex-col items-center justify-center text-center px-8 lg:px-24 max-w-6xl mx-auto">
+          <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-5">Vithura · Thiruvananthapuram · Kerala</p>
+          <h1 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Welcome to Hotel Rohini International</h1>
+          <p class="font-display italic text-xl lg:text-3xl text-cream/90 mt-6 max-w-3xl">&ldquo;Experience a whole new world of Luxury and Hospitality.&rdquo;</p>
+          <p class="mt-6 text-sm lg:text-lg text-cream/75 max-w-3xl leading-relaxed">
+            We began our business over 18 years ago with the sole aim of being the pinnacle of luxury and comfort. We began as a 3 star hotel with all the necessary amenities to make the stay of our patrons as memorable as possible.
+          </p>
+        </div>
+      </section>
+
+      <!-- Frame 1 — Ambient -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-opacity duration-1000 ease-out"
+               :class="active === 1 ? 'opacity-100' : 'opacity-0'">
+        <div class="h-full flex items-end justify-center pb-14">
+          <p class="text-gold-300/90 tracking-[0.5em] uppercase text-xs lg:text-sm">Hotel Rohini International · Vithura</p>
+        </div>
+      </section>
+
+      <!-- Frame 2 — Stay and Relax -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex items-center px-8 lg:px-24 max-w-7xl mx-auto">
+          <div class="max-w-2xl">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-5">Rooms &amp; Suites</p>
+            <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Stay and Relax</h2>
+            <p class="mt-7 text-sm lg:text-lg text-cream/80 leading-relaxed">
+              All our rooms have been carefully crafted with beautiful and functional interiors and furnitures. Moreover, our rooms come equipped with a wide range of modern amenities catering to all the requirements of the discerning traveler.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 3 — Double Room -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 3 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex items-end px-8 lg:px-24 pb-12">
+          <div class="max-w-2xl">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-4">Rooms &amp; Suites · 1 of 6</p>
+            <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Double Room</h2>
+            <p class="mt-4 font-display text-xl lg:text-3xl text-gold-300">
+              ₹2,800 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · CP</span>
+              <span class="mx-3 text-cream/30">|</span>
+              ₹2,200 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · EP</span>
+            </p>
+            <p class="mt-4 text-sm lg:text-lg text-cream/80 leading-relaxed">Spacious rooms with double cots and other modern amenities.</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Wi-Fi / Internet</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">24hr Hot Water</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Safe Locker</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Room Service</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 4 — Standard Room -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 4 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex items-end px-8 lg:px-24 pb-12">
+          <div class="max-w-2xl">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-4">Rooms &amp; Suites · 2 of 6</p>
+            <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Standard Room</h2>
+            <p class="mt-4 font-display text-xl lg:text-3xl text-gold-300">
+              ₹2,800 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · CP</span>
+              <span class="mx-3 text-cream/30">|</span>
+              ₹2,200 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · EP</span>
+            </p>
+            <p class="mt-4 text-sm lg:text-lg text-cream/80 leading-relaxed">Rooms that raised the bar of luxury.</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Wi-Fi / Internet</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">24hr Hot Water</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Hair Dryer</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Iron Box</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 5 — Mini Suite -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 5 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex items-end px-8 lg:px-24 pb-12">
+          <div class="max-w-2xl">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-4">Rooms &amp; Suites · 3 of 6</p>
+            <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Mini Suite</h2>
+            <p class="mt-4 font-display text-xl lg:text-3xl text-gold-300">
+              ₹4,000 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · CP</span>
+              <span class="mx-3 text-cream/30">|</span>
+              ₹3,000 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · EP</span>
+            </p>
+            <p class="mt-4 text-sm lg:text-lg text-cream/80 leading-relaxed">Rooms that are fit for a Prince!</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Mini Bar</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Tea/Coffee Maker</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Safe Locker</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Room Service</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 6 — Suite -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 6 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex items-end px-8 lg:px-24 pb-12">
+          <div class="max-w-2xl">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-4">Rooms &amp; Suites · 4 of 6</p>
+            <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Suite</h2>
+            <p class="mt-4 font-display text-xl lg:text-3xl text-gold-300">
+              ₹4,500 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · CP</span>
+              <span class="mx-3 text-cream/30">|</span>
+              ₹3,500 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · EP</span>
+            </p>
+            <p class="mt-4 text-sm lg:text-lg text-cream/80 leading-relaxed">Rooms that are fit for a King!</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Mini Bar</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Hair Dryer</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Laundry Service</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Wake-up Call</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 7 — Royal Suite Room -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 7 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex items-end px-8 lg:px-24 pb-12">
+          <div class="max-w-2xl">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-4">Rooms &amp; Suites · 5 of 6</p>
+            <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Royal Suite Room</h2>
+            <p class="mt-4 font-display text-xl lg:text-3xl text-gold-300">
+              ₹5,000 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · CP</span>
+              <span class="mx-3 text-cream/30">|</span>
+              ₹4,000 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · EP</span>
+            </p>
+            <p class="mt-4 text-sm lg:text-lg text-cream/80 leading-relaxed">Rooms that are fit for an Emperor!</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Mini Bar</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Hair Dryer</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Room Service</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Newspaper</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 8 — Differently-abled Room -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 8 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex items-end px-8 lg:px-24 pb-12">
+          <div class="max-w-2xl">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-4">Rooms &amp; Suites · 6 of 6</p>
+            <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Differently-abled Room</h2>
+            <p class="mt-4 font-display text-xl lg:text-3xl text-gold-300">
+              ₹3,000 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · CP</span>
+              <span class="mx-3 text-cream/30">|</span>
+              ₹2,200 <span class="font-body text-sm lg:text-base text-cream/60">+ GST · EP</span>
+            </p>
+            <p class="mt-4 text-sm lg:text-lg text-cream/80 leading-relaxed">Rooms designed with maximum comfort and accessibility in mind.</p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Wheelchair Access</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">24hr Hot Water</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Wi-Fi / Internet</span>
+              <span class="border border-cream/40 text-cream/90 rounded-full px-4 py-1.5 text-[10px] lg:text-xs uppercase tracking-[0.18em]">Room Service</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 9 — Enjoy the Cuisine -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 9 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex items-center px-8 lg:px-24 max-w-7xl mx-auto">
+          <div class="max-w-2xl">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-5">Dining</p>
+            <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Enjoy the Cuisine</h2>
+            <p class="mt-7 text-sm lg:text-lg text-cream/80 leading-relaxed">
+              Our experienced chefs cook up some of the most mouth-watering, delectable dishes that Kerala cuisine is famous for. But that&rsquo;s not all &mdash; they serve up tantalizing gastronomical experiences in Chinese, Continental and Italian cuisines as well.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 10 — Ambient -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-opacity duration-1000 ease-out"
+               :class="active === 10 ? 'opacity-100' : 'opacity-0'">
+        <div class="h-full flex items-end justify-center pb-14">
+          <p class="text-gold-300/90 tracking-[0.5em] uppercase text-xs lg:text-sm">Hotel Rohini International · Vithura</p>
+        </div>
+      </section>
+
+      <!-- Frame 11 — Discover Nature -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 11 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex items-center px-8 lg:px-24 max-w-7xl mx-auto">
+          <div class="grid lg:grid-cols-[1fr_1.35fr] gap-10 lg:gap-16 items-center w-full">
+            <div>
+              <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-5">The Western Ghats</p>
+              <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Discover Nature</h2>
+              <p class="mt-7 text-sm lg:text-lg text-cream/80 leading-relaxed">
+                Nestled in the beauty of the western ghats, our heaven is filled with wonderful sights, sounds and fragrances. Come, explore it.
+              </p>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-x-10 gap-y-3.5 text-sm lg:text-lg text-cream/85">
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Ponmudi</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Kallar</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Meenmutty</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Breamore</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Mankayam</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Bonacaud</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Vazhvanthol</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Peppara</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Koyikkal</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Napier&rsquo;s Museum</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Priyadarshini Planetarium</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Padmanabha Swamy Temple</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Kovalam</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Anjengo Fort</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Vizhinjam</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Poovar</p>
+              <p class="flex items-center gap-3"><span class="text-gold-500 text-xs">◆</span>Mall of Travancore</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 12 — Ambient -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-opacity duration-1000 ease-out"
+               :class="active === 12 ? 'opacity-100' : 'opacity-0'">
+        <div class="h-full flex items-end justify-center pb-14">
+          <p class="text-gold-300/90 tracking-[0.5em] uppercase text-xs lg:text-sm">Hotel Rohini International · Vithura</p>
+        </div>
+      </section>
+
+      <!-- Frame 13 — Amenities & Facilities -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 13 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex flex-col justify-center px-8 lg:px-20 max-w-[1560px] mx-auto w-full">
+          <div class="text-center shrink-0">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-3">At Your Service</p>
+            <h2 class="font-display text-3xl lg:text-6xl font-semibold text-cream leading-tight">Amenities &amp; Facilities</h2>
+          </div>
+          <div class="mt-6 lg:mt-8 grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-9 gap-2.5 lg:gap-3 w-full">
+            <!-- 1 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8h14v13M5 8l7-5 7 5M9 21v-5M15 21v-5M9 11h6"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Banquet Hall</p>
+            </div>
+            <!-- 2 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 3-3"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Mini Hall</p>
+            </div>
+            <!-- 3 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="3.5"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a3.5 3.5 0 010 6.74"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Conference Rooms</p>
+            </div>
+            <!-- 4 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2M7 2v20M21 15V2a5 5 0 00-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Restaurant</p>
+            </div>
+            <!-- 5 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v5a5 5 0 01-5 5H9a5 5 0 01-5-5V8zM17 9h1.5a2.5 2.5 0 010 5H17M8 3v2M11 3v2M14 3v2"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Coffee Shop</p>
+            </div>
+            <!-- 6 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 12h18M12 12v2"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Business Centre</p>
+            </div>
+            <!-- 7 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.2 6 10.5a6 6 0 01-12 0C6 9.2 12 3 12 3z"/><path d="M9.5 14.5c.5 1.5 1.5 2.5 3.5 2.5"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">24 Hrs Hot Water</p>
+            </div>
+            <!-- 8 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5a15 15 0 0119 0M5.5 12a10.5 10.5 0 0113 0M8.5 15.5a6 6 0 017 0"/><circle cx="12" cy="19" r="1"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Internet Facility</p>
+            </div>
+            <!-- 9 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Safe Deposit Locker</p>
+            </div>
+            <!-- 10 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3L12 5l3.5-2 4.5 2.5-1.8 3.8L16 8.5V21H8V8.5l-2.2.8L4 5.5 8.5 3z"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Laundry / Dry Cleaning</p>
+            </div>
+            <!-- 11 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Travel Assistance</p>
+            </div>
+            <!-- 12 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Local Sightseeing</p>
+            </div>
+            <!-- 13 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Car Rental</p>
+            </div>
+            <!-- 14 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h11a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h8"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Hair Dryer</p>
+            </div>
+            <!-- 15 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h18v3H3zM5 16c0-4 2.5-6.5 6-6.5h6l2 6.5M8 9.5V6h6v3.5"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Iron Box</p>
+            </div>
+            <!-- 16 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13a1 1 0 011 1v13a1 1 0 01-1 1H5a2 2 0 01-2-2V6a1 1 0 011-1zM18 9h2a1 1 0 011 1v8a2 2 0 01-2 2M7 9h7M7 12h7M7 15h4"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Newspapers</p>
+            </div>
+            <!-- 17 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-8 9-8-9zM12 13v7M8 20h8"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Mini Bar</p>
+            </div>
+            <!-- 18 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18a9 9 0 01-18 0zM8 4c0 1 1 1 1 2s-1 1-1 2M12 3c0 1 1 1 1 2s-1 1-1 2M16 4c0 1 1 1 1 2s-1 1-1 2"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Multi Cuisine Restaurant</p>
+            </div>
+            <!-- 19 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M5 17a7 7 0 0114 0M12 10V7M10 7h4"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Specialty Restaurant</p>
+            </div>
+            <!-- 20 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M5 18a7 7 0 0114 0M12 9V6M9 6h6"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">24-Hour Room Service</p>
+            </div>
+            <!-- 21 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M5 3L2 6M19 3l3 3M7 20l-2 1.5M17 20l2 1.5"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Wake-up Call</p>
+            </div>
+            <!-- 22 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 011-1h4a1 1 0 011 1v1M9 9h6M9 13h6M9 17h4"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Meeting Facilities</p>
+            </div>
+            <!-- 23 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Currency Exchange</p>
+            </div>
+            <!-- 24 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20V6M3 15h18v5M21 15v-2a2 2 0 00-2-2h-8v4M7.5 11a1.8 1.8 0 100-3.6A1.8 1.8 0 007.5 11z"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Differently-abled Room</p>
+            </div>
+            <!-- 25 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M9 11v5M15 11v5"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Left Luggage Room</p>
+            </div>
+            <!-- 26 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Doctor on Call</p>
+            </div>
+            <!-- 27 -->
+            <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+              <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4" r="2"/><path d="M10 8v6h4.5l2 5M15 10h2.5l1.2 3M6.5 12.5a4.5 4.5 0 007.6 3.6"/></svg>
+              <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Wheelchair Access</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 14 — Guest Amenities -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 14 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex flex-col justify-center px-8 lg:px-20 max-w-[1560px] mx-auto w-full">
+          <div class="text-center">
+            <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-3">For Our Guests</p>
+            <h2 class="font-display text-3xl lg:text-6xl font-semibold text-cream leading-tight">Guest Amenities</h2>
+          </div>
+          <div class="mt-6 lg:mt-8 space-y-3 lg:space-y-4 w-full">
+            <!-- Complimentary Facilities for Room Guests -->
+            <div class="flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4">
+              <div class="lg:w-56 shrink-0 lg:border-l-2 lg:border-gold-500/60 lg:pl-4">
+                <h3 class="text-gold-300 text-[10px] lg:text-xs uppercase tracking-[0.2em] font-bold leading-snug">Complimentary Facilities for Room Guests</h3>
+              </div>
+              <div class="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-2.5 lg:gap-3">
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1M2 17h20M4 17a8 8 0 0116 0M3 20h18"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Breakfast (Continental / Indian)</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M4 20h16M5 17c0-4 2.5-6.5 6-6.5h5l3 6.5M8 10.5V7h6v3.5"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Pressing Iron &amp; Board</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9h10v4a5 5 0 01-5 5 5 5 0 01-5-5V9zM17 11l3-2v5l-3-2M10 9V6a2 2 0 012-2h1M3 21h18"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Tea / Coffee Maker</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h13a1 1 0 011 1v13a1 1 0 01-1 1H5a2 2 0 01-2-2V6a1 1 0 011-1zM18 9h2a1 1 0 011 1v8a2 2 0 01-2 2M7 9h7M7 12h7M7 15h4"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Newspaper</p>
+                </div>
+              </div>
+            </div>
+            <!-- Free Room Amenities -->
+            <div class="flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4">
+              <div class="lg:w-56 shrink-0 lg:border-l-2 lg:border-gold-500/60 lg:pl-4">
+                <h3 class="text-gold-300 text-[10px] lg:text-xs uppercase tracking-[0.2em] font-bold leading-snug">Free Room Amenities</h3>
+              </div>
+              <div class="flex-1 grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5 lg:gap-3">
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="9" height="5" rx="1.5"/><path d="M8.5 8v5M6.5 13h4l-1 8h-2zM13 5h5M15 5v3"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Shaving Kit</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10 4 6 4.5 6 8c0 2.8 1.3 4.3 1.8 7.5.4 2.7 1.7 3.5 2.6 1.7.5-1 .9-1.2 1.6-1.2s1.1.2 1.6 1.2c.9 1.8 2.2 1 2.6-1.7.5-3.2 1.8-4.7 1.8-7.5 0-3.5-4-4-6-2.5z"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Dental Kit</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14a7 7 0 00-14 0zM12 5V3M9 15l-1 4M12 15v4M15 15l1 4"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Shower Cap</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="8" height="11" rx="2"/><path d="M10 9V6h4v3M11 6V3h3M12 13v4M10 15h4"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Moisturizer</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Sewing Kit</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="8" width="10" height="12" rx="2"/><path d="M9 8V5a2 2 0 012-2h2a2 2 0 012 2v3M12 11c-.8 1-1.5 1.8-1.5 2.8a1.5 1.5 0 003 0c0-1-.7-1.8-1.5-2.8z"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Shampoo</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21c-2.2 0-3.6-1.6-3.6-4.2 0-3.6 1.6-5.4 1.6-8.8S7.4 3 10 3s4 1.6 4 5-1.6 5.2-1.6 8.8C12.4 19.4 10.2 21 8 21zM8 10L5.5 14M8 10l2.5 4M17 21c-1.8 0-3-1.4-3-3.8 0-3 1.2-4.6 1.2-7.6S16.4 4 18.5 4s2.8 2.3 2.8 5.6-1 4.8-1 7.6c0 2.4-1.3 3.8-3.3 3.8zM17 11l-1.5 2.8M17 11l1.5 2.8"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Slippers</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-1L20 7.5a2.1 2.1 0 00-3-3L5.5 16 4 20zM15 6l3 3M8.5 17.5l-3-3"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Pen &amp; Pencil</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M11 3v3l-2 2v10a2 2 0 002 2h2a2 2 0 002-2V8l-2-2V3M9 12h6M9 15h6"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Bottled Water (2 &times; 500 ml)</p>
+                </div>
+              </div>
+            </div>
+            <!-- On Request Paid Service -->
+            <div class="flex flex-col lg:flex-row lg:items-center gap-2.5 lg:gap-4">
+              <div class="lg:w-56 shrink-0 lg:border-l-2 lg:border-gold-500/60 lg:pl-4">
+                <h3 class="text-gold-300 text-[10px] lg:text-xs uppercase tracking-[0.2em] font-bold leading-snug">On Request Paid Service</h3>
+              </div>
+              <div class="flex-1 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 lg:gap-3">
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3L12 5l3.5-2 4.5 2.5-1.8 3.8L16 8.5V21H8V8.5l-2.2.8L4 5.5 8.5 3z"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Laundry / Dry Cleaning</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 002 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Car Rental</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Local Sight Seeing</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Doctor on Call</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-8 9-8-9zM12 13v7M8 20h8"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Mini Bar</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4a2 2 0 01-2-2v-4a2 2 0 012-2h16a2 2 0 012 2v4a2 2 0 01-2 2h-2M6 14h12v7H6zM18 12h.01"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Fax / Photocopy / Print</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.4 2.1L8 10a16 16 0 006 6l1.3-1.4a2 2 0 012.1-.4c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Telephone &mdash; Local / STD / ISD</p>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-2 lg:gap-2.5 rounded-2xl bg-forest-900/55 backdrop-blur-sm border border-cream/15 px-2.5 py-4 lg:py-5 text-center">
+                  <svg class="w-6 h-6 lg:w-8 lg:h-8 text-gold-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8h14v13M5 8l7-5 7 5M9 21v-5M15 21v-5M9 11h6"/></svg>
+                  <p class="text-[9px] lg:text-[11px] font-semibold uppercase tracking-[0.1em] text-cream/85 leading-snug">Conference Halls &amp; Facilities</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frame 15 — Book Direct -->
+      <section class="absolute inset-0 z-10 pointer-events-none transition-all duration-1000 ease-out"
+               :class="active === 15 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'">
+        <div class="h-full flex flex-col items-center justify-center text-center px-8 lg:px-24">
+          <p class="text-gold-300 text-xs lg:text-base tracking-[0.4em] uppercase font-medium mb-5">Book Direct</p>
+          <h2 class="font-display text-4xl lg:text-7xl font-semibold text-cream leading-tight">Get in Touch With Us</h2>
+          <div class="mt-10 space-y-3.5 text-sm lg:text-2xl text-cream/85">
+            <p>Phones: <span class="font-display font-semibold text-cream">0472 285 7336</span></p>
+            <p>EMail: <span class="font-display font-semibold text-cream">hospitality@hotelrohini.com</span></p>
+            <p>Web: <span class="font-display font-semibold text-cream">www.hotelrohini.com</span></p>
+          </div>
+          <p class="mt-10 font-display italic text-xl lg:text-2xl text-gold-300">&ldquo;Redefining Luxury&rdquo;</p>
+        </div>
+      </section>
+
+      <!-- frame progress -->
+      <div class="absolute bottom-5 right-6 lg:right-8 z-20 flex items-center gap-2 pointer-events-none">
+        <template x-for="i in frames.length" :key="'dot-' + i">
+          <span class="h-1.5 rounded-full transition-all duration-500"
+                :class="active === i - 1 ? 'w-8 bg-gold-400' : 'w-1.5 bg-cream/30'"></span>
+        </template>
+      </div>
+    </main>
+
+    <!-- ======================= BOTTOM MARQUEE: WORLD TIME + CURRENCY ======================= -->
+    <footer class="relative z-20 shrink-0 bg-cream text-forest-900 border-t-4 border-gold-500 overflow-hidden py-3 lg:py-3.5">
+      <div class="marquee-track">
+        <template x-for="g in [1, 2]" :key="'grp-' + g">
+          <div class="marquee-group">
+            <template x-for="t in ticker" :key="g + '-' + t.id">
+              <span class="flex items-center gap-2.5 whitespace-nowrap">
+                <span x-show="t.sep &amp;&amp; t.label" class="text-[10px] lg:text-xs uppercase tracking-[0.22em] font-bold text-gold-600 border border-gold-500/50 rounded-full px-4 py-1.5" x-text="t.label"></span>
+                <span x-show="t.sep &amp;&amp; !t.label" class="text-gold-500 text-sm lg:text-lg">◆</span>
+                <span x-show="!t.sep" class="text-sm lg:text-lg font-semibold text-gold-600" x-text="t.label"></span>
+                <span x-show="!t.sep" class="font-body font-bold text-xl lg:text-3xl text-forest-800 tabular-nums" x-text="t.value"></span>
+                <span x-show="!t.sep &amp;&amp; t.sub" class="text-[10px] lg:text-xs uppercase tracking-wider text-charcoal/50" x-text="t.sub"></span>
+              </span>
+            </template>
+          </div>
+        </template>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function sgnFmt(now, tz, opts) {
+      return new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: tz }, opts)).format(now);
+    }
+
+    function sgnDayKey(now, tz) {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(now);
+      const get = (t) => {
+        const p = parts.find((x) => x.type === t);
+        return p ? p.value : '';
+      };
+      return get('year') + get('month') + get('day');
+    }
+
+    function sgnTzAbbr(now, tz) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: tz, timeZoneName: 'short'
+        }).formatToParts(now);
+        const p = parts.find((x) => x.type === 'timeZoneName');
+        return p ? p.value : '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function signage() {
+      return {
+        active: 0,
+        timer: null,
+        mounted: [],
+
+        frames: [
+          { bg: 'assets/images/placeholder-hero.jpg',            dim: false, ms: 12000 },
+          { bg: 'assets/images/placeholder-gallery-1.jpg',       dim: false, ms: 7000 },
+          { bg: 'assets/images/placeholder-stay.jpg',            dim: false, ms: 12000 },
+          { bg: 'assets/images/placeholder-room-double-1.jpg',   dim: false, ms: 10000 },
+          { bg: 'assets/images/placeholder-room-standard-1.jpg', dim: false, ms: 10000 },
+          { bg: 'assets/images/placeholder-room-minisuite-1.jpg',dim: false, ms: 10000 },
+          { bg: 'assets/images/placeholder-room-suite-1.jpg',    dim: false, ms: 10000 },
+          { bg: 'assets/images/placeholder-room-royalsuite-1.jpg', dim: false, ms: 10000 },
+          { bg: 'assets/images/placeholder-room-accessible-1.jpg', dim: false, ms: 10000 },
+          { bg: 'assets/images/placeholder-cuisine.jpg',         dim: false, ms: 12000 },
+          { bg: 'assets/images/placeholder-gallery-2.jpg',       dim: false, ms: 7000 },
+          { bg: 'assets/images/placeholder-nature.jpg',          dim: true,  ms: 18000 },
+          { bg: 'assets/images/placeholder-gallery-3.jpg',       dim: false, ms: 7000 },
+          { bg: 'assets/images/placeholder-gallery-5.jpg',       dim: true,  ms: 20000 },
+          { bg: 'assets/images/placeholder-gallery-6.jpg',       dim: true,  ms: 18000 },
+          { bg: 'assets/images/placeholder-hero.jpg',            dim: false, ms: 12000 }
+        ],
+
+        headerTime: '',
+        headerDate: '',
+
+        clocks: [
+          { name: 'California', tz: 'America/Los_Angeles', time: '', abbr: '', day: '' },
+          { name: 'New York', tz: 'America/New_York', time: '', abbr: '', day: '' },
+          { name: 'London', tz: 'Europe/London', time: '', abbr: '', day: '' },
+          { name: 'Germany', tz: 'Europe/Berlin', time: '', abbr: '', day: '' },
+          { name: 'UAE', tz: 'Asia/Dubai', time: '', abbr: '', day: '' },
+          { name: 'Perth', tz: 'Australia/Perth', time: '', abbr: '', day: '' },
+          { name: 'Mumbai', tz: 'Asia/Kolkata', time: '', abbr: '', day: '' }
+        ],
+
+        currencies: ['USD', 'EUR', 'GBP', 'CHF', 'AED', 'AUD'],
+        rates: {},
+        ratesUpdated: 0,
+        ratesError: false,
+        ratesTimer: null,
+        tickTimer: null,
+
+        ticker: [],
+
+        init() {
+          this.mounted = this.frames.map(() => false);
+          this.mounted[this.active] = true;
+          this.preload((this.active + 1) % this.frames.length);
+
+          this.tick();
+          this.tickTimer = setInterval(() => this.tick(), 1000);
+
+          this.startSlides();
+
+          this.loadCachedRates();
+          this.loadRates();
+          this.ratesTimer = setInterval(() => this.loadRates(), 30 * 60 * 1000);
+
+          this.requestWakeLock();
+        },
+
+        preload(i) {
+          const f = this.frames[i];
+          if (!f || !f.bg) return;
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = f.bg;
+        },
+
+        go(i) {
+          this.active = i;
+          this.mounted[i] = true;
+          this.preload((i + 1) % this.frames.length);
+          this.startSlides();
+        },
+
+        startSlides() {
+          clearTimeout(this.timer);
+          const ms = this.frames[this.active] ? this.frames[this.active].ms : 10000;
+          this.timer = setTimeout(() => {
+            this.go((this.active + 1) % this.frames.length);
+          }, ms);
+        },
+
+        next() {
+          this.go((this.active + 1) % this.frames.length);
+        },
+
+        prev() {
+          this.go((this.active - 1 + this.frames.length) % this.frames.length);
+        },
+
+        tick() {
+          const now = new Date();
+          const localDay = sgnDayKey(now, 'Asia/Kolkata');
+
+          this.headerTime = sgnFmt(now, 'Asia/Kolkata', {
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+          });
+          this.headerDate = sgnFmt(now, 'Asia/Kolkata', {
+            weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+          });
+
+          this.clocks.forEach((c) => {
+            c.time = sgnFmt(now, c.tz, {
+              hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+            });
+            c.abbr = sgnTzAbbr(now, c.tz);
+            const dk = sgnDayKey(now, c.tz);
+            c.day = dk === localDay ? '' : (dk > localDay ? '+1d' : '−1d');
+          });
+
+          this.buildTicker();
+        },
+
+        buildTicker() {
+          const items = [];
+          let id = 0;
+
+          items.push({ id: ++id, sep: true, label: 'World Time' });
+          this.clocks.forEach((c, i) => {
+            if (i) items.push({ id: ++id, sep: true, label: '' });
+            items.push({
+              id: ++id,
+              label: c.name,
+              value: c.time,
+              sub: c.abbr + (c.day ? ' · ' + c.day : '')
+            });
+          });
+
+          items.push({ id: ++id, sep: true, label: 'Currency' });
+          this.currencies.forEach((code, i) => {
+            if (i) items.push({ id: ++id, sep: true, label: '' });
+            items.push({
+              id: ++id,
+              label: code,
+              value: this.formatRate(code),
+              sub: 'in ₹'
+            });
+          });
+
+          this.ticker = items;
+        },
+
+        loadCachedRates() {
+          try {
+            const raw = localStorage.getItem('rohiniSignageRates');
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            if (data && data.rates && Object.keys(data.rates).length) {
+              this.rates = data.rates;
+              this.ratesUpdated = data.updated || 0;
+              this.buildTicker();
+            }
+          } catch (e) {}
+        },
+
+        async loadRates() {
+          try {
+            const res = await fetch('https://open.er-api.com/v6/latest/INR');
+            if (!res.ok) throw new Error('http ' + res.status);
+            const data = await res.json();
+            if (data.result !== 'success' || !data.rates) throw new Error('bad payload');
+
+            const next = {};
+            this.currencies.forEach((code) => {
+              if (data.rates[code]) {
+                next[code] = 1 / data.rates[code];
+              }
+            });
+
+            if (Object.keys(next).length) {
+              this.rates = next;
+              this.ratesUpdated = data.time_last_update_unix || Math.floor(Date.now() / 1000);
+              this.ratesError = false;
+              this.buildTicker();
+              try {
+                localStorage.setItem('rohiniSignageRates', JSON.stringify({
+                  rates: next, updated: this.ratesUpdated
+                }));
+              } catch (e) {}
+            } else {
+              throw new Error('no rates');
+            }
+          } catch (err) {
+            if (!Object.keys(this.rates).length) {
+              this.ratesError = true;
+            }
+          }
+        },
+
+        formatRate(code) {
+          const r = this.rates[code];
+          if (!r) return '—';
+          return (r >= 1 ? '₹' + r.toFixed(2) : '₹' + r.toFixed(3));
+        },
+
+        requestWakeLock() {
+          if (!('wakeLock' in navigator)) return;
+          const acquire = () => {
+            navigator.wakeLock.request('screen').catch(() => {});
+          };
+          acquire();
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') acquire();
+          });
+        }
+      }
+    }
+  </script>
+</body>
+</html>

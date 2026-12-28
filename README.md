@@ -24,11 +24,44 @@ Or simply double-click `index.html` (CDN assets need internet access).
 hotel-rohini-redesign/
   index.html            — single page, all sections
   booking.html          — booking enquiry page (form → PHP mailer)
+  signage.html          — full-screen digital signage page (TV / lobby display)
+  mail/                 — PHP mailer endpoints (Google SMTP / PHPMailer)
   assets/css/main.css   — small custom styles (reveal animations etc.)
   assets/js/main.js     — scroll reveal + misc interactions
   assets/images/        — all images (placeholders until real photos arrive)
+  imagemap.md           — where every image is used (with line numbers)
   README.md             — this file
 ```
+
+## Digital signage
+
+`signage.html` is a standalone, full-screen display page for lobby/TV screens
+(its own URL, e.g. `/signage.html`; `noindex`, not linked from the main site).
+It's designed as a **purpose-built ambient display**, not a second version of
+the website: full-bleed photography with a slow Ken Burns zoom under the
+site's dark forest gradient, editorial cream/gold overlays, and clean
+**light cream bands** top and bottom — a slim brand bar (logo, tagline,
+phone / email / website, live local time) and a scrolling ticker. It shares
+the site's fonts and palette only.
+
+- Auto-rotating frames with per-frame durations (7–20s, crossfade):
+  Welcome → ambient → Stay and Relax → **the six room types with CP/EP
+  tariffs** (Double, Standard, Mini Suite, Suite, Royal Suite,
+  Differently-abled) → Enjoy the Cuisine → ambient → Discover Nature (full
+  17-item attraction list) → ambient → Amenities & Facilities → Guest
+  Amenities (3 grouped icon-tile rows: complimentary 4 / free 9 / paid 8) →
+  Book Direct. `←`/`→` keys skip
+  frames; gold progress lines show position.
+- Bottom **marquee ticker**: continuously scrolling bar with world clocks for
+  **California, New York, London, Germany, UAE, Perth, Mumbai** (live, every
+  second, with day offset when the date differs) and **INR currency rates** for
+  **USD, EUR, GBP, CHF, AED, AUD** (`1 unit in ₹`), fetched from
+  `open.er-api.com` on load and refreshed every 30 minutes, cached in
+  `localStorage` as a fallback.
+- Kiosk niceties: no scrolling, attempts a Screen Wake Lock so the display
+  stays on, 16:9-friendly layout. Open it in fullscreen (F11) on the display.
+- No PHP/hosting requirements for this page — it's fully static; the currency
+  feed needs internet access from the display device.
 
 ## Placeholders that need real content before launch
 
@@ -42,13 +75,13 @@ hotel-rohini-redesign/
 | `placeholder-stay.jpg` | Feature card "Stay & Relax" | Real photo of a hotel room |
 | `placeholder-cuisine.jpg` | Feature card "Enjoy the Cuisine" | Real photo of the restaurant / food |
 | `placeholder-nature.jpg` | Feature card "Discover Nature" | Real photo of Ponmudi Hills / Western Ghats |
-| `placeholder-room-double-1/2/3.jpg` | Rooms carousel — Double Room card (3 photo slots) | Real room photos |
-| `placeholder-room-standard-1/2/3.jpg` | Rooms carousel — Standard Room card (3 photo slots) | Real room photos |
-| `placeholder-room-minisuite-1/2/3.jpg` | Rooms carousel — Mini Suite card (3 photo slots) | Real room photos |
-| `placeholder-room-suite-1/2/3.jpg` | Rooms carousel — Suite card (3 photo slots) | Real room photos |
-| `placeholder-room-royalsuite-1/2/3.jpg` | Rooms carousel — Royal Suite Room card (3 photo slots) | Real room photos |
-| `placeholder-room-accessible-1/2/3.jpg` | Rooms carousel — Differently-abled Room card (3 photo slots) | Real room photos |
-| `placeholder-gallery-1..8.jpg` | Gallery grid + lightbox | Real photos: property, rooms, restaurant, banquet, gardens, Ponmudi Hills |
+| `placeholder-room-double-1.jpg` | Rooms carousel — Double Room card (1 photo slot) | Real room photos |
+| `placeholder-room-standard-1.jpg` | Rooms carousel — Standard Room card (1 photo slot) | Real room photos |
+| `placeholder-room-minisuite-1.jpg` | Rooms carousel — Mini Suite card (1 photo slot) | Real room photos |
+| `placeholder-room-suite-1.jpg` | Rooms carousel — Suite card (1 photo slot) | Real room photos |
+| `placeholder-room-royalsuite-1.jpg` | Rooms carousel — Royal Suite Room card (1 photo slot) | Real room photos |
+| `placeholder-room-accessible-1.jpg` | Rooms carousel — Differently-abled Room card (1 photo slot) | Real room photos |
+| `placeholder-gallery-new-1..8.jpg` | Gallery grid + lightbox (gallery-only; fresh placeholders) | Real photos: property, rooms, restaurant, banquet, gardens, Ponmudi Hills |
 | `placeholder-attraction-ponmudi.jpg` | Attractions carousel — Ponmudi Hills (23 km) | Real photo |
 | `placeholder-attraction-kallar.jpg` | Attractions carousel — Kallar (9 km) | Real photo |
 | `placeholder-attraction-meenmutty.jpg` | Attractions carousel — Meenmutty Waterfalls (10 km) | Real photo |
@@ -58,8 +91,10 @@ hotel-rohini-redesign/
 | `placeholder-attraction-temple.jpg` | Attractions carousel — Padmanabha Swamy Temple (35 km) | Real photo |
 | `placeholder-attraction-kovalam.jpg` | Attractions carousel — Kovalam (45 km) | Real photo |
 
-All placeholder images come from picsum.photos (seeded, stable) and are safe to replace
-with real photography of the same dimensions.
+Placeholder images come from picsum.photos (seeded, stable) and are safe to replace
+with real photography of the same dimensions (`placeholder-gallery-1/2/6.jpg` are real
+photos already supplied, used in the hero slideshow / signage; the gallery section uses
+the separate `placeholder-gallery-new-1..8.jpg` set).
 
 ### Text / content
 - Guest reviews — placeholder cards marked `[INSERT REAL REVIEW]`.
